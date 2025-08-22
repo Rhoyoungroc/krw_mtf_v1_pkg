@@ -1,0 +1,1412 @@
+[33mcommit db7a6b22deda7926920586f3508658680fd08662[m[33m ([m[1;33mtag: mtf15-candidate-v0.9[m[33m)[m
+Author: nyr05041 <you@example.com>
+Date:   Sat Aug 23 00:33:12 2025 +0900
+
+    mtf15: step3_quality, momentum_add tighten, refine grid -> params_refined
+
+ .venv/bin/Activate.ps1                                                 |   247 [32m+[m
+ .venv/bin/activate                                                     |    69 [32m+[m
+ .venv/bin/activate.csh                                                 |    26 [32m+[m
+ .venv/bin/activate.fish                                                |    69 [32m+[m
+ .venv/bin/f2py                                                         |     7 [32m+[m
+ .venv/bin/pip                                                          |     8 [32m+[m
+ .venv/bin/pip3                                                         |     8 [32m+[m
+ .venv/bin/pip3.11                                                      |     8 [32m+[m
+ .venv/bin/python                                                       |     1 [32m+[m
+ .venv/bin/python3                                                      |     1 [32m+[m
+ .venv/bin/python3.11                                                   |     1 [32m+[m
+ .venv/lib/python3.11/site-packages/__pycache__/six.cpython-311.pyc     |   Bin [31m0[m -> [32m46575[m bytes
+ .venv/lib/python3.11/site-packages/_distutils_hack/__init__.py         |   222 [32m+[m
+ .../site-packages/_distutils_hack/__pycache__/__init__.cpython-311.pyc |   Bin [31m0[m -> [32m11170[m bytes
+ .../site-packages/_distutils_hack/__pycache__/override.cpython-311.pyc |   Bin [31m0[m -> [32m327[m bytes
+ .venv/lib/python3.11/site-packages/_distutils_hack/override.py         |     1 [32m+[m
+ .venv/lib/python3.11/site-packages/dateutil/__init__.py                |    24 [32m+[m
+ .../site-packages/dateutil/__pycache__/__init__.cpython-311.pyc        |   Bin [31m0[m -> [32m1397[m bytes
+ .../site-packages/dateutil/__pycache__/_common.cpython-311.pyc         |   Bin [31m0[m -> [32m2013[m bytes
+ .../site-packages/dateutil/__pycache__/_version.cpython-311.pyc        |   Bin [31m0[m -> [32m314[m bytes
+ .../site-packages/dateutil/__pycache__/easter.cpython-311.pyc          |   Bin [31m0[m -> [32m2939[m bytes
+ .../site-packages/dateutil/__pycache__/relativedelta.cpython-311.pyc   |   Bin [31m0[m -> [32m26564[m bytes
+ .../site-packages/dateutil/__pycache__/rrule.cpython-311.pyc           |   Bin [31m0[m -> [32m74062[m bytes
+ .../site-packages/dateutil/__pycache__/tzwin.cpython-311.pyc           |   Bin [31m0[m -> [32m226[m bytes
+ .../site-packages/dateutil/__pycache__/utils.cpython-311.pyc           |   Bin [31m0[m -> [32m2695[m bytes
+ .venv/lib/python3.11/site-packages/dateutil/_common.py                 |    43 [32m+[m
+ .venv/lib/python3.11/site-packages/dateutil/_version.py                |     4 [32m+[m
+ .venv/lib/python3.11/site-packages/dateutil/easter.py                  |    89 [32m+[m
+ .venv/lib/python3.11/site-packages/dateutil/parser/__init__.py         |    61 [32m+[m
+ .../site-packages/dateutil/parser/__pycache__/__init__.cpython-311.pyc |   Bin [31m0[m -> [32m3151[m bytes
+ .../site-packages/dateutil/parser/__pycache__/_parser.cpython-311.pyc  |   Bin [31m0[m -> [32m69801[m bytes
+ .../dateutil/parser/__pycache__/isoparser.cpython-311.pyc              |   Bin [31m0[m -> [32m17358[m bytes
+ .venv/lib/python3.11/site-packages/dateutil/parser/_parser.py          |  1613 [32m++++[m
+ .venv/lib/python3.11/site-packages/dateutil/parser/isoparser.py        |   416 [32m+[m
+ .venv/lib/python3.11/site-packages/dateutil/relativedelta.py           |   599 [32m++[m
+ .venv/lib/python3.11/site-packages/dateutil/rrule.py                   |  1737 [32m++++[m
+ .venv/lib/python3.11/site-packages/dateutil/tz/__init__.py             |    12 [32m+[m
+ .../site-packages/dateutil/tz/__pycache__/__init__.cpython-311.pyc     |   Bin [31m0[m -> [32m820[m bytes
+ .../site-packages/dateutil/tz/__pycache__/_common.cpython-311.pyc      |   Bin [31m0[m -> [32m15258[m bytes
+ .../site-packages/dateutil/tz/__pycache__/_factories.cpython-311.pyc   |   Bin [31m0[m -> [32m5217[m bytes
+ .../site-packages/dateutil/tz/__pycache__/tz.cpython-311.pyc           |   Bin [31m0[m -> [32m70496[m bytes
+ .../site-packages/dateutil/tz/__pycache__/win.cpython-311.pyc          |   Bin [31m0[m -> [32m18406[m bytes
+ .venv/lib/python3.11/site-packages/dateutil/tz/_common.py              |   419 [32m+[m
+ .venv/lib/python3.11/site-packages/dateutil/tz/_factories.py           |    80 [32m+[m
+ .venv/lib/python3.11/site-packages/dateutil/tz/tz.py                   |  1849 [32m++++[m
+ .venv/lib/python3.11/site-packages/dateutil/tz/win.py                  |   370 [32m+[m
+ .venv/lib/python3.11/site-packages/dateutil/tzwin.py                   |     2 [32m+[m
+ .venv/lib/python3.11/site-packages/dateutil/utils.py                   |    71 [32m+[m
+ .venv/lib/python3.11/site-packages/dateutil/zoneinfo/__init__.py       |   167 [32m+[m
+ .../dateutil/zoneinfo/__pycache__/__init__.cpython-311.pyc             |   Bin [31m0[m -> [32m8472[m bytes
+ .../dateutil/zoneinfo/__pycache__/rebuild.cpython-311.pyc              |   Bin [31m0[m -> [32m4642[m bytes
+ .../site-packages/dateutil/zoneinfo/dateutil-zoneinfo.tar.gz           |   Bin [31m0[m -> [32m156400[m bytes
+ .venv/lib/python3.11/site-packages/dateutil/zoneinfo/rebuild.py        |    75 [32m+[m
+ .venv/lib/python3.11/site-packages/distutils-precedence.pth            |     1 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy-1.26.4.dist-info/INSTALLER    |     1 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy-1.26.4.dist-info/LICENSE.txt  |   971 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy-1.26.4.dist-info/METADATA     |  1092 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy-1.26.4.dist-info/RECORD       |  1407 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy-1.26.4.dist-info/REQUESTED    |     0
+ .venv/lib/python3.11/site-packages/numpy-1.26.4.dist-info/WHEEL        |     6 [32m+[m
+ .../python3.11/site-packages/numpy-1.26.4.dist-info/entry_points.txt   |     9 [32m+[m
+ .../python3.11/site-packages/numpy.libs/libgfortran-040039e1.so.5.0.0  |   Bin [31m0[m -> [32m2686065[m bytes
+ .../site-packages/numpy.libs/libopenblas64_p-r0-0cf96a72.3.23.dev.so   |   Bin [31m0[m -> [32m35123345[m bytes
+ .../python3.11/site-packages/numpy.libs/libquadmath-96973f99.so.0.0.0  |   Bin [31m0[m -> [32m247609[m bytes
+ .venv/lib/python3.11/site-packages/numpy/__config__.py                 |   162 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/__init__.cython-30.pxd        |  1050 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/__init__.pxd                  |  1015 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/__init__.py                   |   461 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/__init__.pyi                  |  4422 [32m++++++++++[m
+ .../site-packages/numpy/__pycache__/__config__.cpython-311.pyc         |   Bin [31m0[m -> [32m5807[m bytes
+ .../site-packages/numpy/__pycache__/__init__.cpython-311.pyc           |   Bin [31m0[m -> [32m16878[m bytes
+ .../site-packages/numpy/__pycache__/_distributor_init.cpython-311.pyc  |   Bin [31m0[m -> [32m707[m bytes
+ .../site-packages/numpy/__pycache__/_globals.cpython-311.pyc           |   Bin [31m0[m -> [32m4179[m bytes
+ .../site-packages/numpy/__pycache__/_pytesttester.cpython-311.pyc      |   Bin [31m0[m -> [32m7563[m bytes
+ .../site-packages/numpy/__pycache__/conftest.cpython-311.pyc           |   Bin [31m0[m -> [32m6202[m bytes
+ .../site-packages/numpy/__pycache__/ctypeslib.cpython-311.pyc          |   Bin [31m0[m -> [32m21504[m bytes
+ .../python3.11/site-packages/numpy/__pycache__/dtypes.cpython-311.pyc  |   Bin [31m0[m -> [32m2639[m bytes
+ .../site-packages/numpy/__pycache__/exceptions.cpython-311.pyc         |   Bin [31m0[m -> [32m8622[m bytes
+ .../python3.11/site-packages/numpy/__pycache__/matlib.cpython-311.pyc  |   Bin [31m0[m -> [32m12133[m bytes
+ .../python3.11/site-packages/numpy/__pycache__/version.cpython-311.pyc |   Bin [31m0[m -> [32m477[m bytes
+ .venv/lib/python3.11/site-packages/numpy/_core/__init__.py             |     4 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_core/__init__.pyi            |     0
+ .../site-packages/numpy/_core/__pycache__/__init__.cpython-311.pyc     |   Bin [31m0[m -> [32m352[m bytes
+ .../site-packages/numpy/_core/__pycache__/_dtype.cpython-311.pyc       |   Bin [31m0[m -> [32m446[m bytes
+ .../numpy/_core/__pycache__/_dtype_ctypes.cpython-311.pyc              |   Bin [31m0[m -> [32m461[m bytes
+ .../site-packages/numpy/_core/__pycache__/_internal.cpython-311.pyc    |   Bin [31m0[m -> [32m453[m bytes
+ .../numpy/_core/__pycache__/_multiarray_umath.cpython-311.pyc          |   Bin [31m0[m -> [32m471[m bytes
+ .../site-packages/numpy/_core/__pycache__/multiarray.cpython-311.pyc   |   Bin [31m0[m -> [32m455[m bytes
+ .../site-packages/numpy/_core/__pycache__/umath.cpython-311.pyc        |   Bin [31m0[m -> [32m442[m bytes
+ .venv/lib/python3.11/site-packages/numpy/_core/_dtype.py               |     6 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_core/_dtype_ctypes.py        |     6 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_core/_internal.py            |     6 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_core/_multiarray_umath.py    |     6 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_core/multiarray.py           |     6 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_core/umath.py                |     6 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_distributor_init.py          |    15 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_globals.py                   |    95 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_pyinstaller/__init__.py      |     0
+ .../numpy/_pyinstaller/__pycache__/__init__.cpython-311.pyc            |   Bin [31m0[m -> [32m208[m bytes
+ .../numpy/_pyinstaller/__pycache__/hook-numpy.cpython-311.pyc          |   Bin [31m0[m -> [32m1093[m bytes
+ .../numpy/_pyinstaller/__pycache__/pyinstaller-smoke.cpython-311.pyc   |   Bin [31m0[m -> [32m2656[m bytes
+ .../numpy/_pyinstaller/__pycache__/test_pyinstaller.cpython-311.pyc    |   Bin [31m0[m -> [32m2073[m bytes
+ .venv/lib/python3.11/site-packages/numpy/_pyinstaller/hook-numpy.py    |    37 [32m+[m
+ .../python3.11/site-packages/numpy/_pyinstaller/pyinstaller-smoke.py   |    32 [32m+[m
+ .../python3.11/site-packages/numpy/_pyinstaller/test_pyinstaller.py    |    35 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_pytesttester.py              |   207 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_pytesttester.pyi             |    18 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_typing/__init__.py           |   221 [32m+[m
+ .../site-packages/numpy/_typing/__pycache__/__init__.cpython-311.pyc   |   Bin [31m0[m -> [32m8330[m bytes
+ .../numpy/_typing/__pycache__/_add_docstring.cpython-311.pyc           |   Bin [31m0[m -> [32m5058[m bytes
+ .../numpy/_typing/__pycache__/_array_like.cpython-311.pyc              |   Bin [31m0[m -> [32m5629[m bytes
+ .../numpy/_typing/__pycache__/_char_codes.cpython-311.pyc              |   Bin [31m0[m -> [32m5807[m bytes
+ .../numpy/_typing/__pycache__/_dtype_like.cpython-311.pyc              |   Bin [31m0[m -> [32m6538[m bytes
+ .../numpy/_typing/__pycache__/_extended_precision.cpython-311.pyc      |   Bin [31m0[m -> [32m1309[m bytes
+ .../site-packages/numpy/_typing/__pycache__/_nbit.cpython-311.pyc      |   Bin [31m0[m -> [32m550[m bytes
+ .../numpy/_typing/__pycache__/_nested_sequence.cpython-311.pyc         |   Bin [31m0[m -> [32m3771[m bytes
+ .../site-packages/numpy/_typing/__pycache__/_scalars.cpython-311.pyc   |   Bin [31m0[m -> [32m1233[m bytes
+ .../site-packages/numpy/_typing/__pycache__/_shape.cpython-311.pyc     |   Bin [31m0[m -> [32m463[m bytes
+ .../site-packages/numpy/_typing/__pycache__/setup.cpython-311.pyc      |   Bin [31m0[m -> [32m770[m bytes
+ .venv/lib/python3.11/site-packages/numpy/_typing/_add_docstring.py     |   152 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_typing/_array_like.py        |   167 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_typing/_callable.pyi         |   338 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_typing/_char_codes.py        |   111 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_typing/_dtype_like.py        |   246 [32m+[m
+ .../lib/python3.11/site-packages/numpy/_typing/_extended_precision.py  |    27 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_typing/_nbit.py              |    16 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_typing/_nested_sequence.py   |    86 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_typing/_scalars.py           |    30 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_typing/_shape.py             |     7 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_typing/_ufunc.pyi            |   445 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_typing/setup.py              |    10 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_utils/__init__.py            |    29 [32m+[m
+ .../site-packages/numpy/_utils/__pycache__/__init__.cpython-311.pyc    |   Bin [31m0[m -> [32m1163[m bytes
+ .../numpy/_utils/__pycache__/_convertions.cpython-311.pyc              |   Bin [31m0[m -> [32m952[m bytes
+ .../site-packages/numpy/_utils/__pycache__/_inspect.cpython-311.pyc    |   Bin [31m0[m -> [32m10387[m bytes
+ .../site-packages/numpy/_utils/__pycache__/_pep440.cpython-311.pyc     |   Bin [31m0[m -> [32m20910[m bytes
+ .venv/lib/python3.11/site-packages/numpy/_utils/_convertions.py        |    18 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_utils/_inspect.py            |   191 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/_utils/_pep440.py             |   487 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/array_api/__init__.py         |   387 [32m+[m
+ .../site-packages/numpy/array_api/__pycache__/__init__.cpython-311.pyc |   Bin [31m0[m -> [32m11639[m bytes
+ .../numpy/array_api/__pycache__/_array_object.cpython-311.pyc          |   Bin [31m0[m -> [32m48976[m bytes
+ .../numpy/array_api/__pycache__/_constants.cpython-311.pyc             |   Bin [31m0[m -> [32m365[m bytes
+ .../numpy/array_api/__pycache__/_creation_functions.cpython-311.pyc    |   Bin [31m0[m -> [32m13245[m bytes
+ .../numpy/array_api/__pycache__/_data_type_functions.cpython-311.pyc   |   Bin [31m0[m -> [32m9026[m bytes
+ .../site-packages/numpy/array_api/__pycache__/_dtypes.cpython-311.pyc  |   Bin [31m0[m -> [32m4403[m bytes
+ .../numpy/array_api/__pycache__/_elementwise_functions.cpython-311.pyc |   Bin [31m0[m -> [32m35476[m bytes
+ .../numpy/array_api/__pycache__/_indexing_functions.cpython-311.pyc    |   Bin [31m0[m -> [32m1400[m bytes
+ .../array_api/__pycache__/_manipulation_functions.cpython-311.pyc      |   Bin [31m0[m -> [32m5245[m bytes
+ .../numpy/array_api/__pycache__/_searching_functions.cpython-311.pyc   |   Bin [31m0[m -> [32m3189[m bytes
+ .../numpy/array_api/__pycache__/_set_functions.cpython-311.pyc         |   Bin [31m0[m -> [32m3610[m bytes
+ .../numpy/array_api/__pycache__/_sorting_functions.cpython-311.pyc     |   Bin [31m0[m -> [32m2384[m bytes
+ .../numpy/array_api/__pycache__/_statistical_functions.cpython-311.pyc |   Bin [31m0[m -> [32m4649[m bytes
+ .../site-packages/numpy/array_api/__pycache__/_typing.cpython-311.pyc  |   Bin [31m0[m -> [32m2723[m bytes
+ .../numpy/array_api/__pycache__/_utility_functions.cpython-311.pyc     |   Bin [31m0[m -> [32m1520[m bytes
+ .../site-packages/numpy/array_api/__pycache__/linalg.cpython-311.pyc   |   Bin [31m0[m -> [32m22649[m bytes
+ .../site-packages/numpy/array_api/__pycache__/setup.cpython-311.pyc    |   Bin [31m0[m -> [32m774[m bytes
+ .venv/lib/python3.11/site-packages/numpy/array_api/_array_object.py    |  1133 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/array_api/_constants.py       |     7 [32m+[m
+ .../python3.11/site-packages/numpy/array_api/_creation_functions.py    |   351 [32m+[m
+ .../python3.11/site-packages/numpy/array_api/_data_type_functions.py   |   197 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/array_api/_dtypes.py          |   180 [32m+[m
+ .../python3.11/site-packages/numpy/array_api/_elementwise_functions.py |   765 [32m++[m
+ .../python3.11/site-packages/numpy/array_api/_indexing_functions.py    |    20 [32m+[m
+ .../site-packages/numpy/array_api/_manipulation_functions.py           |   112 [32m+[m
+ .../python3.11/site-packages/numpy/array_api/_searching_functions.py   |    51 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/array_api/_set_functions.py   |   106 [32m+[m
+ .../lib/python3.11/site-packages/numpy/array_api/_sorting_functions.py |    54 [32m+[m
+ .../python3.11/site-packages/numpy/array_api/_statistical_functions.py |   122 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/array_api/_typing.py          |    76 [32m+[m
+ .../lib/python3.11/site-packages/numpy/array_api/_utility_functions.py |    37 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/array_api/linalg.py           |   466 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/array_api/setup.py            |    12 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/array_api/tests/__init__.py   |     7 [32m+[m
+ .../numpy/array_api/tests/__pycache__/__init__.cpython-311.pyc         |   Bin [31m0[m -> [32m511[m bytes
+ .../array_api/tests/__pycache__/test_array_object.cpython-311.pyc      |   Bin [31m0[m -> [32m32686[m bytes
+ .../tests/__pycache__/test_creation_functions.cpython-311.pyc          |   Bin [31m0[m -> [32m16150[m bytes
+ .../tests/__pycache__/test_data_type_functions.cpython-311.pyc         |   Bin [31m0[m -> [32m2394[m bytes
+ .../tests/__pycache__/test_elementwise_functions.cpython-311.pyc       |   Bin [31m0[m -> [32m5170[m bytes
+ .../tests/__pycache__/test_indexing_functions.cpython-311.pyc          |   Bin [31m0[m -> [32m1343[m bytes
+ .../tests/__pycache__/test_manipulation_functions.cpython-311.pyc      |   Bin [31m0[m -> [32m3122[m bytes
+ .../array_api/tests/__pycache__/test_set_functions.cpython-311.pyc     |   Bin [31m0[m -> [32m1329[m bytes
+ .../array_api/tests/__pycache__/test_sorting_functions.cpython-311.pyc |   Bin [31m0[m -> [32m1299[m bytes
+ .../numpy/array_api/tests/__pycache__/test_validation.cpython-311.pyc  |   Bin [31m0[m -> [32m2092[m bytes
+ .../site-packages/numpy/array_api/tests/test_array_object.py           |   395 [32m+[m
+ .../site-packages/numpy/array_api/tests/test_creation_functions.py     |   142 [32m+[m
+ .../site-packages/numpy/array_api/tests/test_data_type_functions.py    |    31 [32m+[m
+ .../site-packages/numpy/array_api/tests/test_elementwise_functions.py  |   114 [32m+[m
+ .../site-packages/numpy/array_api/tests/test_indexing_functions.py     |    24 [32m+[m
+ .../site-packages/numpy/array_api/tests/test_manipulation_functions.py |    37 [32m+[m
+ .../site-packages/numpy/array_api/tests/test_set_functions.py          |    19 [32m+[m
+ .../site-packages/numpy/array_api/tests/test_sorting_functions.py      |    23 [32m+[m
+ .../python3.11/site-packages/numpy/array_api/tests/test_validation.py  |    27 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/compat/__init__.py            |    19 [32m+[m
+ .../site-packages/numpy/compat/__pycache__/__init__.cpython-311.pyc    |   Bin [31m0[m -> [32m863[m bytes
+ .../site-packages/numpy/compat/__pycache__/py3k.cpython-311.pyc        |   Bin [31m0[m -> [32m6570[m bytes
+ .../site-packages/numpy/compat/__pycache__/setup.cpython-311.pyc       |   Bin [31m0[m -> [32m768[m bytes
+ .venv/lib/python3.11/site-packages/numpy/compat/py3k.py                |   145 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/compat/setup.py               |    10 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/compat/tests/__init__.py      |     0
+ .../numpy/compat/tests/__pycache__/__init__.cpython-311.pyc            |   Bin [31m0[m -> [32m208[m bytes
+ .../numpy/compat/tests/__pycache__/test_compat.cpython-311.pyc         |   Bin [31m0[m -> [32m2022[m bytes
+ .venv/lib/python3.11/site-packages/numpy/compat/tests/test_compat.py   |    22 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/conftest.py                   |   138 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/__init__.py              |   180 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/__init__.pyi             |     2 [32m+[m
+ .../site-packages/numpy/core/__pycache__/__init__.cpython-311.pyc      |   Bin [31m0[m -> [32m5918[m bytes
+ .../site-packages/numpy/core/__pycache__/_add_newdocs.cpython-311.pyc  |   Bin [31m0[m -> [32m205992[m bytes
+ .../numpy/core/__pycache__/_add_newdocs_scalars.cpython-311.pyc        |   Bin [31m0[m -> [32m13908[m bytes
+ .../site-packages/numpy/core/__pycache__/_asarray.cpython-311.pyc      |   Bin [31m0[m -> [32m4674[m bytes
+ .../site-packages/numpy/core/__pycache__/_dtype.cpython-311.pyc        |   Bin [31m0[m -> [32m13846[m bytes
+ .../site-packages/numpy/core/__pycache__/_dtype_ctypes.cpython-311.pyc |   Bin [31m0[m -> [32m5306[m bytes
+ .../site-packages/numpy/core/__pycache__/_exceptions.cpython-311.pyc   |   Bin [31m0[m -> [32m9439[m bytes
+ .../site-packages/numpy/core/__pycache__/_internal.cpython-311.pyc     |   Bin [31m0[m -> [32m38083[m bytes
+ .../site-packages/numpy/core/__pycache__/_machar.cpython-311.pyc       |   Bin [31m0[m -> [32m12723[m bytes
+ .../site-packages/numpy/core/__pycache__/_methods.cpython-311.pyc      |   Bin [31m0[m -> [32m11712[m bytes
+ .../numpy/core/__pycache__/_string_helpers.cpython-311.pyc             |   Bin [31m0[m -> [32m3605[m bytes
+ .../site-packages/numpy/core/__pycache__/_type_aliases.cpython-311.pyc |   Bin [31m0[m -> [32m9203[m bytes
+ .../site-packages/numpy/core/__pycache__/_ufunc_config.cpython-311.pyc |   Bin [31m0[m -> [32m17508[m bytes
+ .../site-packages/numpy/core/__pycache__/arrayprint.cpython-311.pyc    |   Bin [31m0[m -> [32m76687[m bytes
+ .../site-packages/numpy/core/__pycache__/cversions.cpython-311.pyc     |   Bin [31m0[m -> [32m736[m bytes
+ .../site-packages/numpy/core/__pycache__/defchararray.cpython-311.pyc  |   Bin [31m0[m -> [32m88429[m bytes
+ .../site-packages/numpy/core/__pycache__/einsumfunc.cpython-311.pyc    |   Bin [31m0[m -> [32m54965[m bytes
+ .../site-packages/numpy/core/__pycache__/fromnumeric.cpython-311.pyc   |   Bin [31m0[m -> [32m138408[m bytes
+ .../site-packages/numpy/core/__pycache__/function_base.cpython-311.pyc |   Bin [31m0[m -> [32m22288[m bytes
+ .../site-packages/numpy/core/__pycache__/getlimits.cpython-311.pyc     |   Bin [31m0[m -> [32m30025[m bytes
+ .../site-packages/numpy/core/__pycache__/memmap.cpython-311.pyc        |   Bin [31m0[m -> [32m13534[m bytes
+ .../site-packages/numpy/core/__pycache__/multiarray.cpython-311.pyc    |   Bin [31m0[m -> [32m57453[m bytes
+ .../site-packages/numpy/core/__pycache__/numeric.cpython-311.pyc       |   Bin [31m0[m -> [32m90668[m bytes
+ .../site-packages/numpy/core/__pycache__/numerictypes.cpython-311.pyc  |   Bin [31m0[m -> [32m21911[m bytes
+ .../site-packages/numpy/core/__pycache__/overrides.cpython-311.pyc     |   Bin [31m0[m -> [32m7979[m bytes
+ .../site-packages/numpy/core/__pycache__/records.cpython-311.pyc       |   Bin [31m0[m -> [32m44125[m bytes
+ .../site-packages/numpy/core/__pycache__/shape_base.cpython-311.pyc    |   Bin [31m0[m -> [32m34082[m bytes
+ .../site-packages/numpy/core/__pycache__/umath.cpython-311.pyc         |   Bin [31m0[m -> [32m1830[m bytes
+ .../site-packages/numpy/core/__pycache__/umath_tests.cpython-311.pyc   |   Bin [31m0[m -> [32m633[m bytes
+ .venv/lib/python3.11/site-packages/numpy/core/_add_newdocs.py          |  7080 [32m+++++++++++++++[m
+ .venv/lib/python3.11/site-packages/numpy/core/_add_newdocs_scalars.py  |   372 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/_asarray.py              |   134 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/_asarray.pyi             |    42 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/_dtype.py                |   369 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/_dtype_ctypes.py         |   117 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/_exceptions.py           |   172 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/_internal.py             |   935 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/core/_internal.pyi            |    30 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/_machar.py               |   356 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/_methods.py              |   234 [32m+[m
+ .../numpy/core/_multiarray_tests.cpython-311-x86_64-linux-gnu.so       |   Bin [31m0[m -> [32m175912[m bytes
+ .../numpy/core/_multiarray_umath.cpython-311-x86_64-linux-gnu.so       |   Bin [31m0[m -> [32m7426817[m bytes
+ .../numpy/core/_operand_flag_tests.cpython-311-x86_64-linux-gnu.so     |   Bin [31m0[m -> [32m16856[m bytes
+ .../numpy/core/_rational_tests.cpython-311-x86_64-linux-gnu.so         |   Bin [31m0[m -> [32m59768[m bytes
+ .../site-packages/numpy/core/_simd.cpython-311-x86_64-linux-gnu.so     |   Bin [31m0[m -> [32m3527040[m bytes
+ .venv/lib/python3.11/site-packages/numpy/core/_string_helpers.py       |   100 [32m+[m
+ .../numpy/core/_struct_ufunc_tests.cpython-311-x86_64-linux-gnu.so     |   Bin [31m0[m -> [32m16960[m bytes
+ .venv/lib/python3.11/site-packages/numpy/core/_type_aliases.py         |   245 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/_type_aliases.pyi        |    13 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/_ufunc_config.py         |   466 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/_ufunc_config.pyi        |    37 [32m+[m
+ .../numpy/core/_umath_tests.cpython-311-x86_64-linux-gnu.so            |   Bin [31m0[m -> [32m42272[m bytes
+ .venv/lib/python3.11/site-packages/numpy/core/arrayprint.py            |  1725 [32m++++[m
+ .venv/lib/python3.11/site-packages/numpy/core/arrayprint.pyi           |   142 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/cversions.py             |    13 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/defchararray.py          |  2914 [32m+++++++[m
+ .venv/lib/python3.11/site-packages/numpy/core/defchararray.pyi         |   421 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/einsumfunc.py            |  1443 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/core/einsumfunc.pyi           |   187 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/fromnumeric.py           |  3920 [32m+++++++++[m
+ .venv/lib/python3.11/site-packages/numpy/core/fromnumeric.pyi          |  1060 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/core/function_base.py         |   551 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/core/function_base.pyi        |   187 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/getlimits.py             |   735 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/core/getlimits.pyi            |     6 [32m+[m
+ .../site-packages/numpy/core/include/numpy/__multiarray_api.c          |   314 [32m+[m
+ .../site-packages/numpy/core/include/numpy/__multiarray_api.h          |  1566 [32m++++[m
+ .../python3.11/site-packages/numpy/core/include/numpy/__ufunc_api.c    |    50 [32m+[m
+ .../python3.11/site-packages/numpy/core/include/numpy/__ufunc_api.h    |   314 [32m+[m
+ .../lib/python3.11/site-packages/numpy/core/include/numpy/_dtype_api.h |   408 [32m+[m
+ .../numpy/core/include/numpy/_neighborhood_iterator_imp.h              |    90 [32m+[m
+ .../python3.11/site-packages/numpy/core/include/numpy/_numpyconfig.h   |    32 [32m+[m
+ .../python3.11/site-packages/numpy/core/include/numpy/arrayobject.h    |    12 [32m+[m
+ .../python3.11/site-packages/numpy/core/include/numpy/arrayscalars.h   |   186 [32m+[m
+ .../site-packages/numpy/core/include/numpy/experimental_dtype_api.h    |   365 [32m+[m
+ .../lib/python3.11/site-packages/numpy/core/include/numpy/halffloat.h  |    70 [32m+[m
+ .../python3.11/site-packages/numpy/core/include/numpy/ndarrayobject.h  |   251 [32m+[m
+ .../python3.11/site-packages/numpy/core/include/numpy/ndarraytypes.h   |  1945 [32m+++++[m
+ .venv/lib/python3.11/site-packages/numpy/core/include/numpy/noprefix.h |   211 [32m+[m
+ .../site-packages/numpy/core/include/numpy/npy_1_7_deprecated_api.h    |   124 [32m+[m
+ .../python3.11/site-packages/numpy/core/include/numpy/npy_3kcompat.h   |   595 [32m++[m
+ .../lib/python3.11/site-packages/numpy/core/include/numpy/npy_common.h |  1086 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/core/include/numpy/npy_cpu.h  |   129 [32m+[m
+ .../lib/python3.11/site-packages/numpy/core/include/numpy/npy_endian.h |    77 [32m+[m
+ .../python3.11/site-packages/numpy/core/include/numpy/npy_interrupt.h  |    56 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/include/numpy/npy_math.h |   563 [32m++[m
+ .../site-packages/numpy/core/include/numpy/npy_no_deprecated_api.h     |    20 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/include/numpy/npy_os.h   |    42 [32m+[m
+ .../python3.11/site-packages/numpy/core/include/numpy/numpyconfig.h    |   138 [32m+[m
+ .../python3.11/site-packages/numpy/core/include/numpy/old_defines.h    |   187 [32m+[m
+ .../site-packages/numpy/core/include/numpy/random/LICENSE.txt          |    21 [32m+[m
+ .../python3.11/site-packages/numpy/core/include/numpy/random/bitgen.h  |    20 [32m+[m
+ .../site-packages/numpy/core/include/numpy/random/distributions.h      |   209 [32m+[m
+ .../site-packages/numpy/core/include/numpy/random/libdivide.h          |  2079 [32m+++++[m
+ .../python3.11/site-packages/numpy/core/include/numpy/ufuncobject.h    |   359 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/include/numpy/utils.h    |    37 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/lib/libnpymath.a         |   Bin [31m0[m -> [32m93960[m bytes
+ .../python3.11/site-packages/numpy/core/lib/npy-pkg-config/mlib.ini    |    12 [32m+[m
+ .../python3.11/site-packages/numpy/core/lib/npy-pkg-config/npymath.ini |    20 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/memmap.py                |   338 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/memmap.pyi               |     3 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/multiarray.py            |  1715 [32m++++[m
+ .venv/lib/python3.11/site-packages/numpy/core/multiarray.pyi           |  1022 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/core/numeric.py               |  2530 [32m++++++[m
+ .venv/lib/python3.11/site-packages/numpy/core/numeric.pyi              |   660 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/core/numerictypes.py          |   689 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/core/numerictypes.pyi         |   156 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/overrides.py             |   181 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/records.py               |  1099 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/core/records.pyi              |   234 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/shape_base.py            |   923 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/core/shape_base.pyi           |   123 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/__init__.py        |     0
+ .../numpy/core/tests/__pycache__/__init__.cpython-311.pyc              |   Bin [31m0[m -> [32m206[m bytes
+ .../numpy/core/tests/__pycache__/_locales.cpython-311.pyc              |   Bin [31m0[m -> [32m3674[m bytes
+ .../numpy/core/tests/__pycache__/test__exceptions.cpython-311.pyc      |   Bin [31m0[m -> [32m6009[m bytes
+ .../numpy/core/tests/__pycache__/test_abc.cpython-311.pyc              |   Bin [31m0[m -> [32m4924[m bytes
+ .../numpy/core/tests/__pycache__/test_api.cpython-311.pyc              |   Bin [31m0[m -> [32m43387[m bytes
+ .../numpy/core/tests/__pycache__/test_argparse.cpython-311.pyc         |   Bin [31m0[m -> [32m4504[m bytes
+ .../numpy/core/tests/__pycache__/test_array_coercion.cpython-311.pyc   |   Bin [31m0[m -> [32m58186[m bytes
+ .../numpy/core/tests/__pycache__/test_array_interface.cpython-311.pyc  |   Bin [31m0[m -> [32m8430[m bytes
+ .../numpy/core/tests/__pycache__/test_arraymethod.cpython-311.pyc      |   Bin [31m0[m -> [32m5654[m bytes
+ .../numpy/core/tests/__pycache__/test_arrayprint.cpython-311.pyc       |   Bin [31m0[m -> [32m69329[m bytes
+ .../__pycache__/test_casting_floatingpoint_errors.cpython-311.pyc      |   Bin [31m0[m -> [32m10603[m bytes
+ .../core/tests/__pycache__/test_casting_unittests.cpython-311.pyc      |   Bin [31m0[m -> [32m42428[m bytes
+ .../numpy/core/tests/__pycache__/test_conversion_utils.cpython-311.pyc |   Bin [31m0[m -> [32m16069[m bytes
+ .../numpy/core/tests/__pycache__/test_cpu_dispatcher.cpython-311.pyc   |   Bin [31m0[m -> [32m1829[m bytes
+ .../numpy/core/tests/__pycache__/test_cpu_features.cpython-311.pyc     |   Bin [31m0[m -> [32m21871[m bytes
+ .../numpy/core/tests/__pycache__/test_custom_dtypes.cpython-311.pyc    |   Bin [31m0[m -> [32m19224[m bytes
+ .../numpy/core/tests/__pycache__/test_cython.cpython-311.pyc           |   Bin [31m0[m -> [32m7155[m bytes
+ .../numpy/core/tests/__pycache__/test_datetime.cpython-311.pyc         |   Bin [31m0[m -> [32m182285[m bytes
+ .../numpy/core/tests/__pycache__/test_defchararray.cpython-311.pyc     |   Bin [31m0[m -> [32m58307[m bytes
+ .../numpy/core/tests/__pycache__/test_deprecations.cpython-311.pyc     |   Bin [31m0[m -> [32m67139[m bytes
+ .../numpy/core/tests/__pycache__/test_dlpack.cpython-311.pyc           |   Bin [31m0[m -> [32m10018[m bytes
+ .../numpy/core/tests/__pycache__/test_dtype.cpython-311.pyc            |   Bin [31m0[m -> [32m126555[m bytes
+ .../numpy/core/tests/__pycache__/test_einsum.cpython-311.pyc           |   Bin [31m0[m -> [32m87464[m bytes
+ .../numpy/core/tests/__pycache__/test_errstate.cpython-311.pyc         |   Bin [31m0[m -> [32m5580[m bytes
+ .../numpy/core/tests/__pycache__/test_extint128.cpython-311.pyc        |   Bin [31m0[m -> [32m13439[m bytes
+ .../numpy/core/tests/__pycache__/test_function_base.cpython-311.pyc    |   Bin [31m0[m -> [32m32978[m bytes
+ .../numpy/core/tests/__pycache__/test_getlimits.cpython-311.pyc        |   Bin [31m0[m -> [32m14882[m bytes
+ .../numpy/core/tests/__pycache__/test_half.cpython-311.pyc             |   Bin [31m0[m -> [32m43089[m bytes
+ .../numpy/core/tests/__pycache__/test_hashtable.cpython-311.pyc        |   Bin [31m0[m -> [32m2176[m bytes
+ .../numpy/core/tests/__pycache__/test_indexerrors.cpython-311.pyc      |   Bin [31m0[m -> [32m15393[m bytes
+ .../numpy/core/tests/__pycache__/test_indexing.cpython-311.pyc         |   Bin [31m0[m -> [32m93697[m bytes
+ .../numpy/core/tests/__pycache__/test_item_selection.cpython-311.pyc   |   Bin [31m0[m -> [32m11798[m bytes
+ .../numpy/core/tests/__pycache__/test_limited_api.cpython-311.pyc      |   Bin [31m0[m -> [32m1869[m bytes
+ .../numpy/core/tests/__pycache__/test_longdouble.cpython-311.pyc       |   Bin [31m0[m -> [32m32131[m bytes
+ .../numpy/core/tests/__pycache__/test_machar.cpython-311.pyc           |   Bin [31m0[m -> [32m2129[m bytes
+ .../numpy/core/tests/__pycache__/test_mem_overlap.cpython-311.pyc      |   Bin [31m0[m -> [32m55263[m bytes
+ .../numpy/core/tests/__pycache__/test_mem_policy.cpython-311.pyc       |   Bin [31m0[m -> [32m21269[m bytes
+ .../numpy/core/tests/__pycache__/test_memmap.cpython-311.pyc           |   Bin [31m0[m -> [32m14801[m bytes
+ .../numpy/core/tests/__pycache__/test_multiarray.cpython-311.pyc       |   Bin [31m0[m -> [32m722429[m bytes
+ .../numpy/core/tests/__pycache__/test_nditer.cpython-311.pyc           |   Bin [31m0[m -> [32m214698[m bytes
+ .../numpy/core/tests/__pycache__/test_nep50_promotions.cpython-311.pyc |   Bin [31m0[m -> [32m17727[m bytes
+ .../numpy/core/tests/__pycache__/test_numeric.cpython-311.pyc          |   Bin [31m0[m -> [32m275388[m bytes
+ .../numpy/core/tests/__pycache__/test_numerictypes.cpython-311.pyc     |   Bin [31m0[m -> [32m42702[m bytes
+ .../numpy/core/tests/__pycache__/test_numpy_2_0_compat.cpython-311.pyc |   Bin [31m0[m -> [32m3226[m bytes
+ .../numpy/core/tests/__pycache__/test_overrides.cpython-311.pyc        |   Bin [31m0[m -> [32m58332[m bytes
+ .../numpy/core/tests/__pycache__/test_print.cpython-311.pyc            |   Bin [31m0[m -> [32m12951[m bytes
+ .../numpy/core/tests/__pycache__/test_protocols.cpython-311.pyc        |   Bin [31m0[m -> [32m3685[m bytes
+ .../numpy/core/tests/__pycache__/test_records.cpython-311.pyc          |   Bin [31m0[m -> [32m42489[m bytes
+ .../numpy/core/tests/__pycache__/test_regression.cpython-311.pyc       |   Bin [31m0[m -> [32m186492[m bytes
+ .../numpy/core/tests/__pycache__/test_scalar_ctors.cpython-311.pyc     |   Bin [31m0[m -> [32m14315[m bytes
+ .../numpy/core/tests/__pycache__/test_scalar_methods.cpython-311.pyc   |   Bin [31m0[m -> [32m16183[m bytes
+ .../numpy/core/tests/__pycache__/test_scalarbuffer.cpython-311.pyc     |   Bin [31m0[m -> [32m10655[m bytes
+ .../numpy/core/tests/__pycache__/test_scalarinherit.cpython-311.pyc    |   Bin [31m0[m -> [32m7096[m bytes
+ .../numpy/core/tests/__pycache__/test_scalarmath.cpython-311.pyc       |   Bin [31m0[m -> [32m78399[m bytes
+ .../numpy/core/tests/__pycache__/test_scalarprint.cpython-311.pyc      |   Bin [31m0[m -> [32m23292[m bytes
+ .../numpy/core/tests/__pycache__/test_shape_base.cpython-311.pyc       |   Bin [31m0[m -> [32m55245[m bytes
+ .../numpy/core/tests/__pycache__/test_simd.cpython-311.pyc             |   Bin [31m0[m -> [32m85578[m bytes
+ .../numpy/core/tests/__pycache__/test_simd_module.cpython-311.pyc      |   Bin [31m0[m -> [32m8070[m bytes
+ .../numpy/core/tests/__pycache__/test_strings.cpython-311.pyc          |   Bin [31m0[m -> [32m8030[m bytes
+ .../numpy/core/tests/__pycache__/test_ufunc.cpython-311.pyc            |   Bin [31m0[m -> [32m226793[m bytes
+ .../numpy/core/tests/__pycache__/test_umath.cpython-311.pyc            |   Bin [31m0[m -> [32m373134[m bytes
+ .../numpy/core/tests/__pycache__/test_umath_accuracy.cpython-311.pyc   |   Bin [31m0[m -> [32m7731[m bytes
+ .../numpy/core/tests/__pycache__/test_umath_complex.cpython-311.pyc    |   Bin [31m0[m -> [32m45419[m bytes
+ .../numpy/core/tests/__pycache__/test_unicode.cpython-311.pyc          |   Bin [31m0[m -> [32m20561[m bytes
+ .venv/lib/python3.11/site-packages/numpy/core/tests/_locales.py        |    74 [32m+[m
+ .../lib/python3.11/site-packages/numpy/core/tests/data/astype_copy.pkl |   Bin [31m0[m -> [32m716[m bytes
+ .../numpy/core/tests/data/generate_umath_validation_data.cpp           |   170 [32m+[m
+ .../python3.11/site-packages/numpy/core/tests/data/numpy_2_0_array.pkl |   Bin [31m0[m -> [32m718[m bytes
+ .../site-packages/numpy/core/tests/data/recarray_from_file.fits        |   Bin [31m0[m -> [32m8640[m bytes
+ .../numpy/core/tests/data/umath-validation-set-README.txt              |    15 [32m+[m
+ .../numpy/core/tests/data/umath-validation-set-arccos.csv              |  1429 [32m+++[m
+ .../numpy/core/tests/data/umath-validation-set-arccosh.csv             |  1429 [32m+++[m
+ .../numpy/core/tests/data/umath-validation-set-arcsin.csv              |  1429 [32m+++[m
+ .../numpy/core/tests/data/umath-validation-set-arcsinh.csv             |  1429 [32m+++[m
+ .../numpy/core/tests/data/umath-validation-set-arctan.csv              |  1429 [32m+++[m
+ .../numpy/core/tests/data/umath-validation-set-arctanh.csv             |  1429 [32m+++[m
+ .../site-packages/numpy/core/tests/data/umath-validation-set-cbrt.csv  |  1429 [32m+++[m
+ .../site-packages/numpy/core/tests/data/umath-validation-set-cos.csv   |  1375 [32m+++[m
+ .../site-packages/numpy/core/tests/data/umath-validation-set-cosh.csv  |  1429 [32m+++[m
+ .../site-packages/numpy/core/tests/data/umath-validation-set-exp.csv   |   412 [32m+[m
+ .../site-packages/numpy/core/tests/data/umath-validation-set-exp2.csv  |  1429 [32m+++[m
+ .../site-packages/numpy/core/tests/data/umath-validation-set-expm1.csv |  1429 [32m+++[m
+ .../site-packages/numpy/core/tests/data/umath-validation-set-log.csv   |   271 [32m+[m
+ .../site-packages/numpy/core/tests/data/umath-validation-set-log10.csv |  1629 [32m++++[m
+ .../site-packages/numpy/core/tests/data/umath-validation-set-log1p.csv |  1429 [32m+++[m
+ .../site-packages/numpy/core/tests/data/umath-validation-set-log2.csv  |  1629 [32m++++[m
+ .../site-packages/numpy/core/tests/data/umath-validation-set-sin.csv   |  1370 [32m+++[m
+ .../site-packages/numpy/core/tests/data/umath-validation-set-sinh.csv  |  1429 [32m+++[m
+ .../site-packages/numpy/core/tests/data/umath-validation-set-tan.csv   |  1429 [32m+++[m
+ .../site-packages/numpy/core/tests/data/umath-validation-set-tanh.csv  |  1429 [32m+++[m
+ .../numpy/core/tests/examples/cython/__pycache__/setup.cpython-311.pyc |   Bin [31m0[m -> [32m1024[m bytes
+ .../site-packages/numpy/core/tests/examples/cython/checks.pyx          |    35 [32m+[m
+ .../site-packages/numpy/core/tests/examples/cython/meson.build         |    36 [32m+[m
+ .../python3.11/site-packages/numpy/core/tests/examples/cython/setup.py |    25 [32m+[m
+ .../core/tests/examples/limited_api/__pycache__/setup.cpython-311.pyc  |   Bin [31m0[m -> [32m903[m bytes
+ .../site-packages/numpy/core/tests/examples/limited_api/limited_api.c  |    17 [32m+[m
+ .../site-packages/numpy/core/tests/examples/limited_api/setup.py       |    22 [32m+[m
+ .../lib/python3.11/site-packages/numpy/core/tests/test__exceptions.py  |    88 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_abc.py        |    54 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_api.py        |   615 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_argparse.py   |    62 [32m+[m
+ .../python3.11/site-packages/numpy/core/tests/test_array_coercion.py   |   898 [32m++[m
+ .../python3.11/site-packages/numpy/core/tests/test_array_interface.py  |   219 [32m+[m
+ .../lib/python3.11/site-packages/numpy/core/tests/test_arraymethod.py  |    85 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_arrayprint.py |  1047 [32m+++[m
+ .../numpy/core/tests/test_casting_floatingpoint_errors.py              |   154 [32m+[m
+ .../site-packages/numpy/core/tests/test_casting_unittests.py           |   819 [32m++[m
+ .../python3.11/site-packages/numpy/core/tests/test_conversion_utils.py |   208 [32m+[m
+ .../python3.11/site-packages/numpy/core/tests/test_cpu_dispatcher.py   |    43 [32m+[m
+ .../lib/python3.11/site-packages/numpy/core/tests/test_cpu_features.py |   404 [32m+[m
+ .../python3.11/site-packages/numpy/core/tests/test_custom_dtypes.py    |   253 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_cython.py     |   135 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_datetime.py   |  2569 [32m++++++[m
+ .../lib/python3.11/site-packages/numpy/core/tests/test_defchararray.py |   686 [32m++[m
+ .../lib/python3.11/site-packages/numpy/core/tests/test_deprecations.py |   817 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_dlpack.py     |   124 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_dtype.py      |  1906 [32m++++[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_einsum.py     |  1248 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_errstate.py   |    61 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_extint128.py  |   219 [32m+[m
+ .../python3.11/site-packages/numpy/core/tests/test_function_base.py    |   446 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_getlimits.py  |   194 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_half.py       |   572 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_hashtable.py  |    30 [32m+[m
+ .../lib/python3.11/site-packages/numpy/core/tests/test_indexerrors.py  |   133 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_indexing.py   |  1417 [32m+++[m
+ .../python3.11/site-packages/numpy/core/tests/test_item_selection.py   |   165 [32m+[m
+ .../lib/python3.11/site-packages/numpy/core/tests/test_limited_api.py  |    44 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_longdouble.py |   395 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_machar.py     |    30 [32m+[m
+ .../lib/python3.11/site-packages/numpy/core/tests/test_mem_overlap.py  |   931 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_mem_policy.py |   443 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_memmap.py     |   215 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_multiarray.py | 10054 [32m+++++++++++++++++++++[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_nditer.py     |  3348 [32m+++++++[m
+ .../python3.11/site-packages/numpy/core/tests/test_nep50_promotions.py |   246 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_numeric.py    |  3593 [32m++++++++[m
+ .../lib/python3.11/site-packages/numpy/core/tests/test_numerictypes.py |   570 [32m++[m
+ .../python3.11/site-packages/numpy/core/tests/test_numpy_2_0_compat.py |    48 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_overrides.py  |   759 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_print.py      |   202 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_protocols.py  |    44 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_records.py    |   520 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_regression.py |  2568 [32m++++++[m
+ .../lib/python3.11/site-packages/numpy/core/tests/test_scalar_ctors.py |   186 [32m+[m
+ .../python3.11/site-packages/numpy/core/tests/test_scalar_methods.py   |   204 [32m+[m
+ .../lib/python3.11/site-packages/numpy/core/tests/test_scalarbuffer.py |   153 [32m+[m
+ .../python3.11/site-packages/numpy/core/tests/test_scalarinherit.py    |    98 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_scalarmath.py |  1100 [32m+++[m
+ .../lib/python3.11/site-packages/numpy/core/tests/test_scalarprint.py  |   382 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_shape_base.py |   825 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_simd.py       |  1333 [32m+++[m
+ .../lib/python3.11/site-packages/numpy/core/tests/test_simd_module.py  |   101 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_strings.py    |    99 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_ufunc.py      |  2996 [32m+++++++[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_umath.py      |  4743 [32m++++++++++[m
+ .../python3.11/site-packages/numpy/core/tests/test_umath_accuracy.py   |    75 [32m+[m
+ .../python3.11/site-packages/numpy/core/tests/test_umath_complex.py    |   622 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/core/tests/test_unicode.py    |   368 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/umath.py                 |    36 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/core/umath_tests.py           |    13 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/ctypeslib.py                  |   545 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/ctypeslib.pyi                 |   251 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/__init__.py         |    64 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/__init__.pyi        |     4 [32m+[m
+ .../site-packages/numpy/distutils/__pycache__/__init__.cpython-311.pyc |   Bin [31m0[m -> [32m2479[m bytes
+ .../numpy/distutils/__pycache__/_shell_utils.cpython-311.pyc           |   Bin [31m0[m -> [32m4768[m bytes
+ .../numpy/distutils/__pycache__/armccompiler.cpython-311.pyc           |   Bin [31m0[m -> [32m1300[m bytes
+ .../numpy/distutils/__pycache__/ccompiler.cpython-311.pyc              |   Bin [31m0[m -> [32m34600[m bytes
+ .../numpy/distutils/__pycache__/ccompiler_opt.cpython-311.pyc          |   Bin [31m0[m -> [32m120327[m bytes
+ .../numpy/distutils/__pycache__/conv_template.cpython-311.pyc          |   Bin [31m0[m -> [32m14235[m bytes
+ .../site-packages/numpy/distutils/__pycache__/core.cpython-311.pyc     |   Bin [31m0[m -> [32m8826[m bytes
+ .../site-packages/numpy/distutils/__pycache__/cpuinfo.cpython-311.pyc  |   Bin [31m0[m -> [32m50222[m bytes
+ .../numpy/distutils/__pycache__/exec_command.cpython-311.pyc           |   Bin [31m0[m -> [32m15044[m bytes
+ .../numpy/distutils/__pycache__/extension.cpython-311.pyc              |   Bin [31m0[m -> [32m3632[m bytes
+ .../numpy/distutils/__pycache__/from_template.cpython-311.pyc          |   Bin [31m0[m -> [32m12815[m bytes
+ .../numpy/distutils/__pycache__/fujitsuccompiler.cpython-311.pyc       |   Bin [31m0[m -> [32m1333[m bytes
+ .../numpy/distutils/__pycache__/intelccompiler.cpython-311.pyc         |   Bin [31m0[m -> [32m5593[m bytes
+ .../site-packages/numpy/distutils/__pycache__/lib2def.cpython-311.pyc  |   Bin [31m0[m -> [32m5618[m bytes
+ .../numpy/distutils/__pycache__/line_endings.cpython-311.pyc           |   Bin [31m0[m -> [32m4241[m bytes
+ .../site-packages/numpy/distutils/__pycache__/log.cpython-311.pyc      |   Bin [31m0[m -> [32m5104[m bytes
+ .../numpy/distutils/__pycache__/mingw32ccompiler.cpython-311.pyc       |   Bin [31m0[m -> [32m24667[m bytes
+ .../numpy/distutils/__pycache__/misc_util.cpython-311.pyc              |   Bin [31m0[m -> [32m118795[m bytes
+ .../numpy/distutils/__pycache__/msvc9compiler.cpython-311.pyc          |   Bin [31m0[m -> [32m3130[m bytes
+ .../numpy/distutils/__pycache__/msvccompiler.cpython-311.pyc           |   Bin [31m0[m -> [32m3405[m bytes
+ .../numpy/distutils/__pycache__/npy_pkg_config.cpython-311.pyc         |   Bin [31m0[m -> [32m19950[m bytes
+ .../numpy/distutils/__pycache__/numpy_distribution.cpython-311.pyc     |   Bin [31m0[m -> [32m1094[m bytes
+ .../numpy/distutils/__pycache__/pathccompiler.cpython-311.pyc          |   Bin [31m0[m -> [32m1276[m bytes
+ .../site-packages/numpy/distutils/__pycache__/setup.cpython-311.pyc    |   Bin [31m0[m -> [32m1326[m bytes
+ .../numpy/distutils/__pycache__/system_info.cpython-311.pyc            |   Bin [31m0[m -> [32m158879[m bytes
+ .../numpy/distutils/__pycache__/unixccompiler.cpython-311.pyc          |   Bin [31m0[m -> [32m6347[m bytes
+ .venv/lib/python3.11/site-packages/numpy/distutils/_shell_utils.py     |    91 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/armccompiler.py     |    26 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/ccompiler.py        |   826 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/ccompiler_opt.py    |  2668 [32m++++++[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_asimd.c  |    27 [32m+[m
+ .../lib/python3.11/site-packages/numpy/distutils/checks/cpu_asimddp.c  |    16 [32m+[m
+ .../lib/python3.11/site-packages/numpy/distutils/checks/cpu_asimdfhm.c |    19 [32m+[m
+ .../lib/python3.11/site-packages/numpy/distutils/checks/cpu_asimdhp.c  |    15 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_avx.c    |    20 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_avx2.c   |    20 [32m+[m
+ .../python3.11/site-packages/numpy/distutils/checks/cpu_avx512_clx.c   |    22 [32m+[m
+ .../python3.11/site-packages/numpy/distutils/checks/cpu_avx512_cnl.c   |    24 [32m+[m
+ .../python3.11/site-packages/numpy/distutils/checks/cpu_avx512_icl.c   |    26 [32m+[m
+ .../python3.11/site-packages/numpy/distutils/checks/cpu_avx512_knl.c   |    25 [32m+[m
+ .../python3.11/site-packages/numpy/distutils/checks/cpu_avx512_knm.c   |    30 [32m+[m
+ .../python3.11/site-packages/numpy/distutils/checks/cpu_avx512_skx.c   |    26 [32m+[m
+ .../python3.11/site-packages/numpy/distutils/checks/cpu_avx512_spr.c   |    26 [32m+[m
+ .../lib/python3.11/site-packages/numpy/distutils/checks/cpu_avx512cd.c |    20 [32m+[m
+ .../lib/python3.11/site-packages/numpy/distutils/checks/cpu_avx512f.c  |    20 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_f16c.c   |    22 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_fma3.c   |    22 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_fma4.c   |    13 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_neon.c   |    19 [32m+[m
+ .../python3.11/site-packages/numpy/distutils/checks/cpu_neon_fp16.c    |    11 [32m+[m
+ .../python3.11/site-packages/numpy/distutils/checks/cpu_neon_vfpv4.c   |    21 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_popcnt.c |    32 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_sse.c    |    20 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_sse2.c   |    20 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_sse3.c   |    20 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_sse41.c  |    20 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_sse42.c  |    20 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_ssse3.c  |    20 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_vsx.c    |    21 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_vsx2.c   |    13 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_vsx3.c   |    13 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_vsx4.c   |    14 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_vx.c     |    16 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_vxe.c    |    25 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_vxe2.c   |    21 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/cpu_xop.c    |    12 [32m+[m
+ .../site-packages/numpy/distutils/checks/extra_avx512bw_mask.c         |    18 [32m+[m
+ .../site-packages/numpy/distutils/checks/extra_avx512dq_mask.c         |    16 [32m+[m
+ .../site-packages/numpy/distutils/checks/extra_avx512f_reduce.c        |    41 [32m+[m
+ .../site-packages/numpy/distutils/checks/extra_vsx3_half_double.c      |    12 [32m+[m
+ .../python3.11/site-packages/numpy/distutils/checks/extra_vsx4_mma.c   |    21 [32m+[m
+ .../python3.11/site-packages/numpy/distutils/checks/extra_vsx_asm.c    |    36 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/checks/test_flags.c |     1 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/command/__init__.py |    41 [32m+[m
+ .../numpy/distutils/command/__pycache__/__init__.cpython-311.pyc       |   Bin [31m0[m -> [32m1295[m bytes
+ .../numpy/distutils/command/__pycache__/autodist.cpython-311.pyc       |   Bin [31m0[m -> [32m5285[m bytes
+ .../numpy/distutils/command/__pycache__/bdist_rpm.cpython-311.pyc      |   Bin [31m0[m -> [32m1330[m bytes
+ .../numpy/distutils/command/__pycache__/build.cpython-311.pyc          |   Bin [31m0[m -> [32m3108[m bytes
+ .../numpy/distutils/command/__pycache__/build_clib.cpython-311.pyc     |   Bin [31m0[m -> [32m21348[m bytes
+ .../numpy/distutils/command/__pycache__/build_ext.cpython-311.pyc      |   Bin [31m0[m -> [32m32199[m bytes
+ .../numpy/distutils/command/__pycache__/build_py.cpython-311.pyc       |   Bin [31m0[m -> [32m2178[m bytes
+ .../numpy/distutils/command/__pycache__/build_scripts.cpython-311.pyc  |   Bin [31m0[m -> [32m2714[m bytes
+ .../numpy/distutils/command/__pycache__/build_src.cpython-311.pyc      |   Bin [31m0[m -> [32m39141[m bytes
+ .../numpy/distutils/command/__pycache__/config.cpython-311.pyc         |   Bin [31m0[m -> [32m23173[m bytes
+ .../distutils/command/__pycache__/config_compiler.cpython-311.pyc      |   Bin [31m0[m -> [32m5948[m bytes
+ .../numpy/distutils/command/__pycache__/develop.cpython-311.pyc        |   Bin [31m0[m -> [32m1195[m bytes
+ .../numpy/distutils/command/__pycache__/egg_info.cpython-311.pyc       |   Bin [31m0[m -> [32m1521[m bytes
+ .../numpy/distutils/command/__pycache__/install.cpython-311.pyc        |   Bin [31m0[m -> [32m3440[m bytes
+ .../numpy/distutils/command/__pycache__/install_clib.cpython-311.pyc   |   Bin [31m0[m -> [32m2661[m bytes
+ .../numpy/distutils/command/__pycache__/install_data.cpython-311.pyc   |   Bin [31m0[m -> [32m1281[m bytes
+ .../distutils/command/__pycache__/install_headers.cpython-311.pyc      |   Bin [31m0[m -> [32m1753[m bytes
+ .../numpy/distutils/command/__pycache__/sdist.cpython-311.pyc          |   Bin [31m0[m -> [32m1685[m bytes
+ .venv/lib/python3.11/site-packages/numpy/distutils/command/autodist.py |   148 [32m+[m
+ .../lib/python3.11/site-packages/numpy/distutils/command/bdist_rpm.py  |    22 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/command/build.py    |    62 [32m+[m
+ .../lib/python3.11/site-packages/numpy/distutils/command/build_clib.py |   469 [32m+[m
+ .../lib/python3.11/site-packages/numpy/distutils/command/build_ext.py  |   752 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/command/build_py.py |    31 [32m+[m
+ .../python3.11/site-packages/numpy/distutils/command/build_scripts.py  |    49 [32m+[m
+ .../lib/python3.11/site-packages/numpy/distutils/command/build_src.py  |   773 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/command/config.py   |   516 [32m++[m
+ .../site-packages/numpy/distutils/command/config_compiler.py           |   126 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/command/develop.py  |    15 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/command/egg_info.py |    25 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/command/install.py  |    79 [32m+[m
+ .../python3.11/site-packages/numpy/distutils/command/install_clib.py   |    40 [32m+[m
+ .../python3.11/site-packages/numpy/distutils/command/install_data.py   |    24 [32m+[m
+ .../site-packages/numpy/distutils/command/install_headers.py           |    25 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/command/sdist.py    |    27 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/conv_template.py    |   329 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/core.py             |   216 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/cpuinfo.py          |   683 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/exec_command.py     |   315 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/extension.py        |   107 [32m+[m
+ .../lib/python3.11/site-packages/numpy/distutils/fcompiler/__init__.py |  1035 [32m+++[m
+ .../numpy/distutils/fcompiler/__pycache__/__init__.cpython-311.pyc     |   Bin [31m0[m -> [32m48059[m bytes
+ .../numpy/distutils/fcompiler/__pycache__/absoft.cpython-311.pyc       |   Bin [31m0[m -> [32m7377[m bytes
+ .../numpy/distutils/fcompiler/__pycache__/arm.cpython-311.pyc          |   Bin [31m0[m -> [32m3737[m bytes
+ .../numpy/distutils/fcompiler/__pycache__/compaq.cpython-311.pyc       |   Bin [31m0[m -> [32m5695[m bytes
+ .../numpy/distutils/fcompiler/__pycache__/environment.cpython-311.pyc  |   Bin [31m0[m -> [32m5013[m bytes
+ .../numpy/distutils/fcompiler/__pycache__/fujitsu.cpython-311.pyc      |   Bin [31m0[m -> [32m2352[m bytes
+ .../numpy/distutils/fcompiler/__pycache__/g95.cpython-311.pyc          |   Bin [31m0[m -> [32m1962[m bytes
+ .../numpy/distutils/fcompiler/__pycache__/gnu.cpython-311.pyc          |   Bin [31m0[m -> [32m24959[m bytes
+ .../numpy/distutils/fcompiler/__pycache__/hpux.cpython-311.pyc         |   Bin [31m0[m -> [32m2373[m bytes
+ .../numpy/distutils/fcompiler/__pycache__/ibm.cpython-311.pyc          |   Bin [31m0[m -> [32m5903[m bytes
+ .../numpy/distutils/fcompiler/__pycache__/intel.cpython-311.pyc        |   Bin [31m0[m -> [32m8822[m bytes
+ .../numpy/distutils/fcompiler/__pycache__/lahey.cpython-311.pyc        |   Bin [31m0[m -> [32m2552[m bytes
+ .../numpy/distutils/fcompiler/__pycache__/mips.cpython-311.pyc         |   Bin [31m0[m -> [32m3164[m bytes
+ .../numpy/distutils/fcompiler/__pycache__/nag.cpython-311.pyc          |   Bin [31m0[m -> [32m4567[m bytes
+ .../numpy/distutils/fcompiler/__pycache__/none.cpython-311.pyc         |   Bin [31m0[m -> [32m1354[m bytes
+ .../numpy/distutils/fcompiler/__pycache__/nv.cpython-311.pyc           |   Bin [31m0[m -> [32m2753[m bytes
+ .../numpy/distutils/fcompiler/__pycache__/pathf95.cpython-311.pyc      |   Bin [31m0[m -> [32m1820[m bytes
+ .../numpy/distutils/fcompiler/__pycache__/pg.cpython-311.pyc           |   Bin [31m0[m -> [32m5731[m bytes
+ .../numpy/distutils/fcompiler/__pycache__/sun.cpython-311.pyc          |   Bin [31m0[m -> [32m2822[m bytes
+ .../numpy/distutils/fcompiler/__pycache__/vast.cpython-311.pyc         |   Bin [31m0[m -> [32m2718[m bytes
+ .venv/lib/python3.11/site-packages/numpy/distutils/fcompiler/absoft.py |   156 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/fcompiler/arm.py    |    71 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/fcompiler/compaq.py |   120 [32m+[m
+ .../python3.11/site-packages/numpy/distutils/fcompiler/environment.py  |    88 [32m+[m
+ .../lib/python3.11/site-packages/numpy/distutils/fcompiler/fujitsu.py  |    46 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/fcompiler/g95.py    |    42 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/fcompiler/gnu.py    |   555 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/fcompiler/hpux.py   |    41 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/fcompiler/ibm.py    |    97 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/fcompiler/intel.py  |   211 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/fcompiler/lahey.py  |    45 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/fcompiler/mips.py   |    54 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/fcompiler/nag.py    |    87 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/fcompiler/none.py   |    28 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/fcompiler/nv.py     |    53 [32m+[m
+ .../lib/python3.11/site-packages/numpy/distutils/fcompiler/pathf95.py  |    33 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/fcompiler/pg.py     |   128 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/fcompiler/sun.py    |    51 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/fcompiler/vast.py   |    52 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/from_template.py    |   261 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/fujitsuccompiler.py |    28 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/intelccompiler.py   |   111 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/lib2def.py          |   116 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/line_endings.py     |    77 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/log.py              |   111 [32m+[m
+ .../site-packages/numpy/distutils/mingw/gfortran_vs2003_hack.c         |     6 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/mingw32ccompiler.py |   591 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/misc_util.py        |  2493 [32m++++++[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/msvc9compiler.py    |    63 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/msvccompiler.py     |    76 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/npy_pkg_config.py   |   437 [32m+[m
+ .../lib/python3.11/site-packages/numpy/distutils/numpy_distribution.py |    17 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/pathccompiler.py    |    21 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/setup.py            |    17 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/system_info.py      |  3271 [32m+++++++[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/tests/__init__.py   |     0
+ .../numpy/distutils/tests/__pycache__/__init__.cpython-311.pyc         |   Bin [31m0[m -> [32m211[m bytes
+ .../numpy/distutils/tests/__pycache__/test_build_ext.cpython-311.pyc   |   Bin [31m0[m -> [32m4525[m bytes
+ .../distutils/tests/__pycache__/test_ccompiler_opt.cpython-311.pyc     |   Bin [31m0[m -> [32m33208[m bytes
+ .../tests/__pycache__/test_ccompiler_opt_conf.cpython-311.pyc          |   Bin [31m0[m -> [32m9884[m bytes
+ .../distutils/tests/__pycache__/test_exec_command.cpython-311.pyc      |   Bin [31m0[m -> [32m15430[m bytes
+ .../numpy/distutils/tests/__pycache__/test_fcompiler.cpython-311.pyc   |   Bin [31m0[m -> [32m2204[m bytes
+ .../distutils/tests/__pycache__/test_fcompiler_gnu.cpython-311.pyc     |   Bin [31m0[m -> [32m3662[m bytes
+ .../distutils/tests/__pycache__/test_fcompiler_intel.cpython-311.pyc   |   Bin [31m0[m -> [32m2257[m bytes
+ .../distutils/tests/__pycache__/test_fcompiler_nagfor.cpython-311.pyc  |   Bin [31m0[m -> [32m1613[m bytes
+ .../distutils/tests/__pycache__/test_from_template.cpython-311.pyc     |   Bin [31m0[m -> [32m1714[m bytes
+ .../numpy/distutils/tests/__pycache__/test_log.cpython-311.pyc         |   Bin [31m0[m -> [32m2552[m bytes
+ .../distutils/tests/__pycache__/test_mingw32ccompiler.cpython-311.pyc  |   Bin [31m0[m -> [32m2291[m bytes
+ .../numpy/distutils/tests/__pycache__/test_misc_util.cpython-311.pyc   |   Bin [31m0[m -> [32m7337[m bytes
+ .../distutils/tests/__pycache__/test_npy_pkg_config.cpython-311.pyc    |   Bin [31m0[m -> [32m5754[m bytes
+ .../numpy/distutils/tests/__pycache__/test_shell_utils.cpython-311.pyc |   Bin [31m0[m -> [32m3548[m bytes
+ .../numpy/distutils/tests/__pycache__/test_system_info.cpython-311.pyc |   Bin [31m0[m -> [32m19831[m bytes
+ .../python3.11/site-packages/numpy/distutils/tests/test_build_ext.py   |    74 [32m+[m
+ .../site-packages/numpy/distutils/tests/test_ccompiler_opt.py          |   808 [32m++[m
+ .../site-packages/numpy/distutils/tests/test_ccompiler_opt_conf.py     |   176 [32m+[m
+ .../site-packages/numpy/distutils/tests/test_exec_command.py           |   217 [32m+[m
+ .../python3.11/site-packages/numpy/distutils/tests/test_fcompiler.py   |    43 [32m+[m
+ .../site-packages/numpy/distutils/tests/test_fcompiler_gnu.py          |    55 [32m+[m
+ .../site-packages/numpy/distutils/tests/test_fcompiler_intel.py        |    30 [32m+[m
+ .../site-packages/numpy/distutils/tests/test_fcompiler_nagfor.py       |    22 [32m+[m
+ .../site-packages/numpy/distutils/tests/test_from_template.py          |    44 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/tests/test_log.py   |    34 [32m+[m
+ .../site-packages/numpy/distutils/tests/test_mingw32ccompiler.py       |    42 [32m+[m
+ .../python3.11/site-packages/numpy/distutils/tests/test_misc_util.py   |    82 [32m+[m
+ .../site-packages/numpy/distutils/tests/test_npy_pkg_config.py         |    84 [32m+[m
+ .../python3.11/site-packages/numpy/distutils/tests/test_shell_utils.py |    79 [32m+[m
+ .../python3.11/site-packages/numpy/distutils/tests/test_system_info.py |   334 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/distutils/unixccompiler.py    |   141 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/doc/__init__.py               |    26 [32m+[m
+ .../site-packages/numpy/doc/__pycache__/__init__.cpython-311.pyc       |   Bin [31m0[m -> [32m1384[m bytes
+ .../site-packages/numpy/doc/__pycache__/constants.cpython-311.pyc      |   Bin [31m0[m -> [32m9553[m bytes
+ .../site-packages/numpy/doc/__pycache__/ufuncs.cpython-311.pyc         |   Bin [31m0[m -> [32m5574[m bytes
+ .venv/lib/python3.11/site-packages/numpy/doc/constants.py              |   412 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/doc/ufuncs.py                 |   137 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/dtypes.py                     |    77 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/dtypes.pyi                    |    43 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/exceptions.py                 |   231 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/exceptions.pyi                |    18 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/__init__.py              |   194 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/__init__.pyi             |    42 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/__main__.py              |     5 [32m+[m
+ .../site-packages/numpy/f2py/__pycache__/__init__.cpython-311.pyc      |   Bin [31m0[m -> [32m7099[m bytes
+ .../site-packages/numpy/f2py/__pycache__/__main__.cpython-311.pyc      |   Bin [31m0[m -> [32m291[m bytes
+ .../site-packages/numpy/f2py/__pycache__/__version__.cpython-311.pyc   |   Bin [31m0[m -> [32m262[m bytes
+ .../site-packages/numpy/f2py/__pycache__/_isocbind.cpython-311.pyc     |   Bin [31m0[m -> [32m1969[m bytes
+ .../site-packages/numpy/f2py/__pycache__/_src_pyf.cpython-311.pyc      |   Bin [31m0[m -> [32m10340[m bytes
+ .../site-packages/numpy/f2py/__pycache__/auxfuncs.cpython-311.pyc      |   Bin [31m0[m -> [32m44719[m bytes
+ .../site-packages/numpy/f2py/__pycache__/capi_maps.cpython-311.pyc     |   Bin [31m0[m -> [32m36675[m bytes
+ .../site-packages/numpy/f2py/__pycache__/cb_rules.cpython-311.pyc      |   Bin [31m0[m -> [32m24430[m bytes
+ .../site-packages/numpy/f2py/__pycache__/cfuncs.cpython-311.pyc        |   Bin [31m0[m -> [32m49959[m bytes
+ .../site-packages/numpy/f2py/__pycache__/common_rules.cpython-311.pyc  |   Bin [31m0[m -> [32m9093[m bytes
+ .../site-packages/numpy/f2py/__pycache__/crackfortran.cpython-311.pyc  |   Bin [31m0[m -> [32m179202[m bytes
+ .../site-packages/numpy/f2py/__pycache__/diagnose.cpython-311.pyc      |   Bin [31m0[m -> [32m8308[m bytes
+ .../site-packages/numpy/f2py/__pycache__/f2py2e.cpython-311.pyc        |   Bin [31m0[m -> [32m38291[m bytes
+ .../site-packages/numpy/f2py/__pycache__/f90mod_rules.cpython-311.pyc  |   Bin [31m0[m -> [32m14251[m bytes
+ .../site-packages/numpy/f2py/__pycache__/func2subr.cpython-311.pyc     |   Bin [31m0[m -> [32m14500[m bytes
+ .../site-packages/numpy/f2py/__pycache__/rules.cpython-311.pyc         |   Bin [31m0[m -> [32m58860[m bytes
+ .../site-packages/numpy/f2py/__pycache__/setup.cpython-311.pyc         |   Bin [31m0[m -> [32m2919[m bytes
+ .../site-packages/numpy/f2py/__pycache__/symbolic.cpython-311.pyc      |   Bin [31m0[m -> [32m85811[m bytes
+ .../site-packages/numpy/f2py/__pycache__/use_rules.cpython-311.pyc     |   Bin [31m0[m -> [32m4960[m bytes
+ .venv/lib/python3.11/site-packages/numpy/f2py/__version__.py           |     1 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/_backends/__init__.py    |     9 [32m+[m
+ .../numpy/f2py/_backends/__pycache__/__init__.cpython-311.pyc          |   Bin [31m0[m -> [32m643[m bytes
+ .../numpy/f2py/_backends/__pycache__/_backend.cpython-311.pyc          |   Bin [31m0[m -> [32m1581[m bytes
+ .../numpy/f2py/_backends/__pycache__/_distutils.cpython-311.pyc        |   Bin [31m0[m -> [32m3758[m bytes
+ .../numpy/f2py/_backends/__pycache__/_meson.cpython-311.pyc            |   Bin [31m0[m -> [32m13102[m bytes
+ .venv/lib/python3.11/site-packages/numpy/f2py/_backends/_backend.py    |    46 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/_backends/_distutils.py  |    75 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/_backends/_meson.py      |   205 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/_backends/meson.build.template |    54 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/_isocbind.py             |    62 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/_src_pyf.py              |   239 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/auxfuncs.py              |   988 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/capi_maps.py             |   819 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/cb_rules.py              |   644 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/cfuncs.py                |  1536 [32m++++[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/common_rules.py          |   146 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/crackfortran.py          |  3767 [32m++++++++[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/diagnose.py              |   154 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/f2py2e.py                |   768 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/f90mod_rules.py          |   264 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/func2subr.py             |   323 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/rules.py                 |  1568 [32m++++[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/setup.cfg                |     3 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/setup.py                 |    74 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/src/fortranobject.c      |  1423 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/src/fortranobject.h      |   173 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/symbolic.py              |  1517 [32m++++[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/__init__.py        |     0
+ .../numpy/f2py/tests/__pycache__/__init__.cpython-311.pyc              |   Bin [31m0[m -> [32m206[m bytes
+ .../f2py/tests/__pycache__/test_abstract_interface.cpython-311.pyc     |   Bin [31m0[m -> [32m2163[m bytes
+ .../numpy/f2py/tests/__pycache__/test_array_from_pyobj.cpython-311.pyc |   Bin [31m0[m -> [32m43504[m bytes
+ .../numpy/f2py/tests/__pycache__/test_assumed_shape.cpython-311.pyc    |   Bin [31m0[m -> [32m3567[m bytes
+ .../numpy/f2py/tests/__pycache__/test_block_docstring.cpython-311.pyc  |   Bin [31m0[m -> [32m1476[m bytes
+ .../numpy/f2py/tests/__pycache__/test_callback.cpython-311.pyc         |   Bin [31m0[m -> [32m14656[m bytes
+ .../numpy/f2py/tests/__pycache__/test_character.cpython-311.pyc        |   Bin [31m0[m -> [32m40115[m bytes
+ .../numpy/f2py/tests/__pycache__/test_common.cpython-311.pyc           |   Bin [31m0[m -> [32m2510[m bytes
+ .../numpy/f2py/tests/__pycache__/test_compile_function.cpython-311.pyc |   Bin [31m0[m -> [32m4366[m bytes
+ .../numpy/f2py/tests/__pycache__/test_crackfortran.cpython-311.pyc     |   Bin [31m0[m -> [32m24066[m bytes
+ .../numpy/f2py/tests/__pycache__/test_data.cpython-311.pyc             |   Bin [31m0[m -> [32m6613[m bytes
+ .../numpy/f2py/tests/__pycache__/test_docs.cpython-311.pyc             |   Bin [31m0[m -> [32m3664[m bytes
+ .../numpy/f2py/tests/__pycache__/test_f2cmap.cpython-311.pyc           |   Bin [31m0[m -> [32m1121[m bytes
+ .../numpy/f2py/tests/__pycache__/test_f2py2e.cpython-311.pyc           |   Bin [31m0[m -> [32m47933[m bytes
+ .../numpy/f2py/tests/__pycache__/test_isoc.cpython-311.pyc             |   Bin [31m0[m -> [32m2844[m bytes
+ .../numpy/f2py/tests/__pycache__/test_kind.cpython-311.pyc             |   Bin [31m0[m -> [32m3239[m bytes
+ .../numpy/f2py/tests/__pycache__/test_mixed.cpython-311.pyc            |   Bin [31m0[m -> [32m2041[m bytes
+ .../numpy/f2py/tests/__pycache__/test_module_doc.cpython-311.pyc       |   Bin [31m0[m -> [32m1824[m bytes
+ .../numpy/f2py/tests/__pycache__/test_parameter.cpython-311.pyc        |   Bin [31m0[m -> [32m7510[m bytes
+ .../numpy/f2py/tests/__pycache__/test_pyf_src.cpython-311.pyc          |   Bin [31m0[m -> [32m1693[m bytes
+ .../numpy/f2py/tests/__pycache__/test_quoted_character.cpython-311.pyc |   Bin [31m0[m -> [32m1345[m bytes
+ .../numpy/f2py/tests/__pycache__/test_regression.cpython-311.pyc       |   Bin [31m0[m -> [32m5010[m bytes
+ .../numpy/f2py/tests/__pycache__/test_return_character.cpython-311.pyc |   Bin [31m0[m -> [32m3448[m bytes
+ .../numpy/f2py/tests/__pycache__/test_return_complex.cpython-311.pyc   |   Bin [31m0[m -> [32m5777[m bytes
+ .../numpy/f2py/tests/__pycache__/test_return_integer.cpython-311.pyc   |   Bin [31m0[m -> [32m4045[m bytes
+ .../numpy/f2py/tests/__pycache__/test_return_logical.cpython-311.pyc   |   Bin [31m0[m -> [32m5397[m bytes
+ .../numpy/f2py/tests/__pycache__/test_return_real.cpython-311.pyc      |   Bin [31m0[m -> [32m6971[m bytes
+ .../numpy/f2py/tests/__pycache__/test_semicolon_split.cpython-311.pyc  |   Bin [31m0[m -> [32m3058[m bytes
+ .../numpy/f2py/tests/__pycache__/test_size.cpython-311.pyc             |   Bin [31m0[m -> [32m3271[m bytes
+ .../numpy/f2py/tests/__pycache__/test_string.cpython-311.pyc           |   Bin [31m0[m -> [32m6364[m bytes
+ .../numpy/f2py/tests/__pycache__/test_symbolic.cpython-311.pyc         |   Bin [31m0[m -> [32m37969[m bytes
+ .../numpy/f2py/tests/__pycache__/test_value_attrspec.cpython-311.pyc   |   Bin [31m0[m -> [32m1051[m bytes
+ .../site-packages/numpy/f2py/tests/__pycache__/util.cpython-311.pyc    |   Bin [31m0[m -> [32m17513[m bytes
+ .../site-packages/numpy/f2py/tests/src/abstract_interface/foo.f90      |    34 [32m+[m
+ .../numpy/f2py/tests/src/abstract_interface/gh18403_mod.f90            |     6 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/array_from_pyobj/wrapmodule.c   |   230 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/assumed_shape/.f2py_f2cmap      |     1 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/assumed_shape/foo_free.f90      |    34 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/assumed_shape/foo_mod.f90       |    41 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/assumed_shape/foo_use.f90       |    19 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/assumed_shape/precision.f90     |     4 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/block_docstring/foo.f           |     6 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/src/callback/foo.f |    62 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/src/callback/gh17797.f90 |     7 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/src/callback/gh18335.f90 |    17 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/src/callback/gh25211.f   |    10 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/src/callback/gh25211.pyf |    18 [32m+[m
+ .../lib/python3.11/site-packages/numpy/f2py/tests/src/cli/gh_22819.pyf |     6 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/src/cli/hi77.f     |     3 [32m+[m
+ .../lib/python3.11/site-packages/numpy/f2py/tests/src/cli/hiworld.f90  |     3 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/src/common/block.f |    11 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/src/common/gh19161.f90   |    10 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/crackfortran/accesstype.f90     |    13 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/crackfortran/data_common.f      |     8 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/crackfortran/data_multiplier.f  |     5 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/crackfortran/data_stmts.f90     |    20 [32m+[m
+ .../numpy/f2py/tests/src/crackfortran/data_with_comments.f             |     8 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/crackfortran/foo_deps.f90       |     6 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/crackfortran/gh15035.f          |    16 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/crackfortran/gh17859.f          |    12 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/crackfortran/gh22648.pyf        |     7 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/crackfortran/gh23533.f          |     5 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/crackfortran/gh23598.f90        |     4 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/crackfortran/gh23598Warn.f90    |    11 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/crackfortran/gh23879.f90        |    20 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/crackfortran/gh2848.f90         |    13 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/crackfortran/operators.f90      |    49 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/crackfortran/privatemod.f90     |    11 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/crackfortran/publicmod.f90      |    10 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/crackfortran/pubprivmod.f90     |    10 [32m+[m
+ .../numpy/f2py/tests/src/crackfortran/unicode_comment.f90              |     4 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/src/f2cmap/.f2py_f2cmap  |     1 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/f2cmap/isoFortranEnvMap.f90     |     9 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/isocintrin/isoCtests.f90        |    34 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/src/kind/foo.f90   |    20 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/src/mixed/foo.f    |     5 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/src/mixed/foo_fixed.f90  |     8 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/src/mixed/foo_free.f90   |     8 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/src/module_data/mod.mod  |   Bin [31m0[m -> [32m412[m bytes
+ .../numpy/f2py/tests/src/module_data/module_data_docstring.f90         |    12 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/negative_bounds/issue_20853.f90 |     7 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/parameter/constant_both.f90     |    57 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/parameter/constant_compound.f90 |    15 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/parameter/constant_integer.f90  |    22 [32m+[m
+ .../numpy/f2py/tests/src/parameter/constant_non_compound.f90           |    23 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/parameter/constant_real.f90     |    23 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/quoted_character/foo.f          |    14 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/regression/gh25337/data.f90     |     8 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/regression/gh25337/use_data.f90 |     6 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/src/regression/inout.f90 |     9 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/return_character/foo77.f        |    45 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/return_character/foo90.f90      |    48 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/return_complex/foo77.f          |    45 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/return_complex/foo90.f90        |    48 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/return_integer/foo77.f          |    56 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/return_integer/foo90.f90        |    59 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/return_logical/foo77.f          |    56 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/return_logical/foo90.f90        |    59 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/src/return_real/foo77.f  |    45 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/return_real/foo90.f90           |    48 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/src/size/foo.f90   |    44 [32m+[m
+ .../lib/python3.11/site-packages/numpy/f2py/tests/src/string/char.f90  |    29 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/string/fixed_string.f90         |    34 [32m+[m
+ .../lib/python3.11/site-packages/numpy/f2py/tests/src/string/gh24008.f |     8 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/src/string/gh24662.f90   |     7 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/src/string/gh25286.f90   |    14 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/src/string/gh25286.pyf   |    12 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/string/gh25286_bc.pyf           |    12 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/string/scalar_string.f90        |     9 [32m+[m
+ .../lib/python3.11/site-packages/numpy/f2py/tests/src/string/string.f  |    12 [32m+[m
+ .../site-packages/numpy/f2py/tests/src/value_attrspec/gh21665.f90      |     9 [32m+[m
+ .../site-packages/numpy/f2py/tests/test_abstract_interface.py          |    25 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/test_array_from_pyobj.py |   686 [32m++[m
+ .../python3.11/site-packages/numpy/f2py/tests/test_assumed_shape.py    |    49 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/test_block_docstring.py  |    17 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/test_callback.py   |   243 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/test_character.py  |   636 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/test_common.py     |    27 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/test_compile_function.py |   117 [32m+[m
+ .../lib/python3.11/site-packages/numpy/f2py/tests/test_crackfortran.py |   350 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/test_data.py       |    70 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/test_docs.py       |    55 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/test_f2cmap.py     |    15 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/test_f2py2e.py     |   896 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/test_isoc.py       |    52 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/test_kind.py       |    47 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/test_mixed.py      |    33 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/test_module_doc.py |    27 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/test_parameter.py  |   112 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/test_pyf_src.py    |    44 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/test_quoted_character.py |    16 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/test_regression.py |    77 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/test_return_character.py |    45 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/test_return_complex.py   |    65 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/test_return_integer.py   |    53 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/test_return_logical.py   |    64 [32m+[m
+ .../lib/python3.11/site-packages/numpy/f2py/tests/test_return_real.py  |   107 [32m+[m
+ .../python3.11/site-packages/numpy/f2py/tests/test_semicolon_split.py  |    74 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/test_size.py       |    45 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/test_string.py     |   100 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/test_symbolic.py   |   494 [32m++[m
+ .../python3.11/site-packages/numpy/f2py/tests/test_value_attrspec.py   |    14 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/tests/util.py            |   440 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/f2py/use_rules.py             |   106 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/fft/__init__.py               |   212 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/fft/__init__.pyi              |    29 [32m+[m
+ .../site-packages/numpy/fft/__pycache__/__init__.cpython-311.pyc       |   Bin [31m0[m -> [32m8484[m bytes
+ .../site-packages/numpy/fft/__pycache__/_pocketfft.cpython-311.pyc     |   Bin [31m0[m -> [32m57075[m bytes
+ .../site-packages/numpy/fft/__pycache__/helper.cpython-311.pyc         |   Bin [31m0[m -> [32m8440[m bytes
+ .venv/lib/python3.11/site-packages/numpy/fft/_pocketfft.py             |  1424 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/fft/_pocketfft.pyi            |   108 [32m+[m
+ .../numpy/fft/_pocketfft_internal.cpython-311-x86_64-linux-gnu.so      |   Bin [31m0[m -> [32m97008[m bytes
+ .venv/lib/python3.11/site-packages/numpy/fft/helper.py                 |   221 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/fft/helper.pyi                |    47 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/fft/tests/__init__.py         |     0
+ .../site-packages/numpy/fft/tests/__pycache__/__init__.cpython-311.pyc |   Bin [31m0[m -> [32m205[m bytes
+ .../numpy/fft/tests/__pycache__/test_helper.cpython-311.pyc            |   Bin [31m0[m -> [32m10440[m bytes
+ .../numpy/fft/tests/__pycache__/test_pocketfft.cpython-311.pyc         |   Bin [31m0[m -> [32m30287[m bytes
+ .venv/lib/python3.11/site-packages/numpy/fft/tests/test_helper.py      |   167 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/fft/tests/test_pocketfft.py   |   308 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/__init__.py               |    92 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/__init__.pyi              |   245 [32m+[m
+ .../site-packages/numpy/lib/__pycache__/__init__.cpython-311.pyc       |   Bin [31m0[m -> [32m3364[m bytes
+ .../site-packages/numpy/lib/__pycache__/_datasource.cpython-311.pyc    |   Bin [31m0[m -> [32m26980[m bytes
+ .../site-packages/numpy/lib/__pycache__/_iotools.cpython-311.pyc       |   Bin [31m0[m -> [32m37757[m bytes
+ .../site-packages/numpy/lib/__pycache__/_version.cpython-311.pyc       |   Bin [31m0[m -> [32m7124[m bytes
+ .../site-packages/numpy/lib/__pycache__/arraypad.cpython-311.pyc       |   Bin [31m0[m -> [32m30695[m bytes
+ .../site-packages/numpy/lib/__pycache__/arraysetops.cpython-311.pyc    |   Bin [31m0[m -> [32m37194[m bytes
+ .../site-packages/numpy/lib/__pycache__/arrayterator.cpython-311.pyc   |   Bin [31m0[m -> [32m10348[m bytes
+ .../site-packages/numpy/lib/__pycache__/format.cpython-311.pyc         |   Bin [31m0[m -> [32m36780[m bytes
+ .../site-packages/numpy/lib/__pycache__/function_base.cpython-311.pyc  |   Bin [31m0[m -> [32m213054[m bytes
+ .../site-packages/numpy/lib/__pycache__/histograms.cpython-311.pyc     |   Bin [31m0[m -> [32m41891[m bytes
+ .../site-packages/numpy/lib/__pycache__/index_tricks.cpython-311.pyc   |   Bin [31m0[m -> [32m38213[m bytes
+ .../site-packages/numpy/lib/__pycache__/mixins.cpython-311.pyc         |   Bin [31m0[m -> [32m9271[m bytes
+ .../site-packages/numpy/lib/__pycache__/nanfunctions.cpython-311.pyc   |   Bin [31m0[m -> [32m70684[m bytes
+ .../site-packages/numpy/lib/__pycache__/npyio.cpython-311.pyc          |   Bin [31m0[m -> [32m105772[m bytes
+ .../site-packages/numpy/lib/__pycache__/polynomial.cpython-311.pyc     |   Bin [31m0[m -> [32m56283[m bytes
+ .../site-packages/numpy/lib/__pycache__/recfunctions.cpython-311.pyc   |   Bin [31m0[m -> [32m70438[m bytes
+ .../site-packages/numpy/lib/__pycache__/scimath.cpython-311.pyc        |   Bin [31m0[m -> [32m18222[m bytes
+ .../site-packages/numpy/lib/__pycache__/setup.cpython-311.pyc          |   Bin [31m0[m -> [32m935[m bytes
+ .../site-packages/numpy/lib/__pycache__/shape_base.cpython-311.pyc     |   Bin [31m0[m -> [32m45595[m bytes
+ .../site-packages/numpy/lib/__pycache__/stride_tricks.cpython-311.pyc  |   Bin [31m0[m -> [32m20968[m bytes
+ .../site-packages/numpy/lib/__pycache__/twodim_base.cpython-311.pyc    |   Bin [31m0[m -> [32m39310[m bytes
+ .../site-packages/numpy/lib/__pycache__/type_check.cpython-311.pyc     |   Bin [31m0[m -> [32m23857[m bytes
+ .../site-packages/numpy/lib/__pycache__/ufunclike.cpython-311.pyc      |   Bin [31m0[m -> [32m7532[m bytes
+ .../site-packages/numpy/lib/__pycache__/user_array.cpython-311.pyc     |   Bin [31m0[m -> [32m18612[m bytes
+ .../site-packages/numpy/lib/__pycache__/utils.cpython-311.pyc          |   Bin [31m0[m -> [32m46161[m bytes
+ .venv/lib/python3.11/site-packages/numpy/lib/_datasource.py            |   704 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/_iotools.py               |   897 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/_version.py               |   155 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/_version.pyi              |    17 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/arraypad.py               |   882 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/arraypad.pyi              |    85 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/arraysetops.py            |   981 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/arraysetops.pyi           |   362 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/arrayterator.py           |   219 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/arrayterator.pyi          |    49 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/format.py                 |   976 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/format.pyi                |    22 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/function_base.py          |  5733 [32m++++++++++++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/function_base.pyi         |   697 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/histograms.py             |  1072 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/histograms.pyi            |    47 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/index_tricks.py           |  1046 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/index_tricks.pyi          |   162 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/mixins.py                 |   177 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/mixins.pyi                |    74 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/nanfunctions.py           |  1887 [32m++++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/nanfunctions.pyi          |    38 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/npyio.py                  |  2547 [32m++++++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/npyio.pyi                 |   330 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/polynomial.py             |  1453 [32m++++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/polynomial.pyi            |   303 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/recfunctions.py           |  1673 [32m++++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/scimath.py                |   625 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/scimath.pyi               |    94 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/setup.py                  |    12 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/shape_base.py             |  1274 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/shape_base.pyi            |   220 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/stride_tricks.py          |   547 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/stride_tricks.pyi         |    80 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/__init__.py         |     0
+ .../site-packages/numpy/lib/tests/__pycache__/__init__.cpython-311.pyc |   Bin [31m0[m -> [32m205[m bytes
+ .../numpy/lib/tests/__pycache__/test__datasource.cpython-311.pyc       |   Bin [31m0[m -> [32m23382[m bytes
+ .../numpy/lib/tests/__pycache__/test__iotools.cpython-311.pyc          |   Bin [31m0[m -> [32m22346[m bytes
+ .../numpy/lib/tests/__pycache__/test__version.cpython-311.pyc          |   Bin [31m0[m -> [32m4260[m bytes
+ .../numpy/lib/tests/__pycache__/test_arraypad.cpython-311.pyc          |   Bin [31m0[m -> [32m78544[m bytes
+ .../numpy/lib/tests/__pycache__/test_arraysetops.cpython-311.pyc       |   Bin [31m0[m -> [32m56879[m bytes
+ .../numpy/lib/tests/__pycache__/test_arrayterator.cpython-311.pyc      |   Bin [31m0[m -> [32m3315[m bytes
+ .../numpy/lib/tests/__pycache__/test_financial_expired.cpython-311.pyc |   Bin [31m0[m -> [32m1074[m bytes
+ .../numpy/lib/tests/__pycache__/test_format.cpython-311.pyc            |   Bin [31m0[m -> [32m59322[m bytes
+ .../numpy/lib/tests/__pycache__/test_function_base.cpython-311.pyc     |   Bin [31m0[m -> [32m320190[m bytes
+ .../numpy/lib/tests/__pycache__/test_histograms.cpython-311.pyc        |   Bin [31m0[m -> [32m56101[m bytes
+ .../numpy/lib/tests/__pycache__/test_index_tricks.cpython-311.pyc      |   Bin [31m0[m -> [32m41157[m bytes
+ .../site-packages/numpy/lib/tests/__pycache__/test_io.cpython-311.pyc  |   Bin [31m0[m -> [32m203072[m bytes
+ .../numpy/lib/tests/__pycache__/test_loadtxt.cpython-311.pyc           |   Bin [31m0[m -> [32m73711[m bytes
+ .../numpy/lib/tests/__pycache__/test_mixins.cpython-311.pyc            |   Bin [31m0[m -> [32m14945[m bytes
+ .../numpy/lib/tests/__pycache__/test_nanfunctions.cpython-311.pyc      |   Bin [31m0[m -> [32m92896[m bytes
+ .../numpy/lib/tests/__pycache__/test_packbits.cpython-311.pyc          |   Bin [31m0[m -> [32m24856[m bytes
+ .../numpy/lib/tests/__pycache__/test_polynomial.cpython-311.pyc        |   Bin [31m0[m -> [32m23728[m bytes
+ .../numpy/lib/tests/__pycache__/test_recfunctions.cpython-311.pyc      |   Bin [31m0[m -> [32m64967[m bytes
+ .../numpy/lib/tests/__pycache__/test_regression.cpython-311.pyc        |   Bin [31m0[m -> [32m17959[m bytes
+ .../numpy/lib/tests/__pycache__/test_shape_base.cpython-311.pyc        |   Bin [31m0[m -> [32m62924[m bytes
+ .../numpy/lib/tests/__pycache__/test_stride_tricks.cpython-311.pyc     |   Bin [31m0[m -> [32m33914[m bytes
+ .../numpy/lib/tests/__pycache__/test_twodim_base.cpython-311.pyc       |   Bin [31m0[m -> [32m34828[m bytes
+ .../numpy/lib/tests/__pycache__/test_type_check.cpython-311.pyc        |   Bin [31m0[m -> [32m39514[m bytes
+ .../numpy/lib/tests/__pycache__/test_ufunclike.cpython-311.pyc         |   Bin [31m0[m -> [32m7010[m bytes
+ .../numpy/lib/tests/__pycache__/test_utils.cpython-311.pyc             |   Bin [31m0[m -> [32m12753[m bytes
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/data/py2-objarr.npy |   Bin [31m0[m -> [32m258[m bytes
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/data/py2-objarr.npz |   Bin [31m0[m -> [32m366[m bytes
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/data/py3-objarr.npy |   Bin [31m0[m -> [32m341[m bytes
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/data/py3-objarr.npz |   Bin [31m0[m -> [32m449[m bytes
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/data/python3.npy    |   Bin [31m0[m -> [32m96[m bytes
+ .../lib/python3.11/site-packages/numpy/lib/tests/data/win64python2.npy |   Bin [31m0[m -> [32m96[m bytes
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/test__datasource.py |   350 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/test__iotools.py    |   353 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/test__version.py    |    64 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/test_arraypad.py    |  1380 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/test_arraysetops.py |   944 [32m++[m
+ .../lib/python3.11/site-packages/numpy/lib/tests/test_arrayterator.py  |    46 [32m+[m
+ .../python3.11/site-packages/numpy/lib/tests/test_financial_expired.py |    11 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/test_format.py      |  1028 [32m+++[m
+ .../lib/python3.11/site-packages/numpy/lib/tests/test_function_base.py |  4201 [32m+++++++++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/test_histograms.py  |   816 [32m++[m
+ .../lib/python3.11/site-packages/numpy/lib/tests/test_index_tricks.py  |   551 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/test_io.py          |  2775 [32m++++++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/test_loadtxt.py     |  1048 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/test_mixins.py      |   216 [32m+[m
+ .../lib/python3.11/site-packages/numpy/lib/tests/test_nanfunctions.py  |  1268 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/test_packbits.py    |   376 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/test_polynomial.py  |   303 [32m+[m
+ .../lib/python3.11/site-packages/numpy/lib/tests/test_recfunctions.py  |  1043 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/test_regression.py  |   247 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/test_shape_base.py  |   787 [32m++[m
+ .../lib/python3.11/site-packages/numpy/lib/tests/test_stride_tricks.py |   645 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/test_twodim_base.py |   541 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/test_type_check.py  |   478 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/test_ufunclike.py   |    98 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/tests/test_utils.py       |   228 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/twodim_base.py            |  1183 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/twodim_base.pyi           |   239 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/type_check.py             |   735 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/type_check.pyi            |   222 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/ufunclike.py              |   210 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/ufunclike.pyi             |    66 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/user_array.py             |   286 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/lib/utils.py                  |  1211 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/lib/utils.pyi                 |    91 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/linalg/__init__.py            |    80 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/linalg/__init__.pyi           |    30 [32m+[m
+ .../site-packages/numpy/linalg/__pycache__/__init__.cpython-311.pyc    |   Bin [31m0[m -> [32m2138[m bytes
+ .../site-packages/numpy/linalg/__pycache__/linalg.cpython-311.pyc      |   Bin [31m0[m -> [32m107389[m bytes
+ .../numpy/linalg/_umath_linalg.cpython-311-x86_64-linux-gnu.so         |   Bin [31m0[m -> [32m216793[m bytes
+ .../numpy/linalg/lapack_lite.cpython-311-x86_64-linux-gnu.so           |   Bin [31m0[m -> [32m29849[m bytes
+ .venv/lib/python3.11/site-packages/numpy/linalg/linalg.py              |  2836 [32m++++++[m
+ .venv/lib/python3.11/site-packages/numpy/linalg/linalg.pyi             |   297 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/linalg/tests/__init__.py      |     0
+ .../numpy/linalg/tests/__pycache__/__init__.cpython-311.pyc            |   Bin [31m0[m -> [32m208[m bytes
+ .../numpy/linalg/tests/__pycache__/test_deprecations.cpython-311.pyc   |   Bin [31m0[m -> [32m1289[m bytes
+ .../numpy/linalg/tests/__pycache__/test_linalg.cpython-311.pyc         |   Bin [31m0[m -> [32m148858[m bytes
+ .../numpy/linalg/tests/__pycache__/test_regression.cpython-311.pyc     |   Bin [31m0[m -> [32m9581[m bytes
+ .../python3.11/site-packages/numpy/linalg/tests/test_deprecations.py   |    20 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/linalg/tests/test_linalg.py   |  2198 [32m+++++[m
+ .../lib/python3.11/site-packages/numpy/linalg/tests/test_regression.py |   145 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/ma/API_CHANGES.txt            |   135 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/ma/LICENSE                    |    24 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/ma/README.rst                 |   236 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/ma/__init__.py                |    54 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/ma/__init__.pyi               |   234 [32m+[m
+ .../site-packages/numpy/ma/__pycache__/__init__.cpython-311.pyc        |   Bin [31m0[m -> [32m1737[m bytes
+ .../python3.11/site-packages/numpy/ma/__pycache__/core.cpython-311.pyc |   Bin [31m0[m -> [32m318795[m bytes
+ .../site-packages/numpy/ma/__pycache__/extras.cpython-311.pyc          |   Bin [31m0[m -> [32m82088[m bytes
+ .../site-packages/numpy/ma/__pycache__/mrecords.cpython-311.pyc        |   Bin [31m0[m -> [32m37929[m bytes
+ .../site-packages/numpy/ma/__pycache__/setup.cpython-311.pyc           |   Bin [31m0[m -> [32m941[m bytes
+ .../site-packages/numpy/ma/__pycache__/testutils.cpython-311.pyc       |   Bin [31m0[m -> [32m14652[m bytes
+ .../numpy/ma/__pycache__/timer_comparison.cpython-311.pyc              |   Bin [31m0[m -> [32m28008[m bytes
+ .venv/lib/python3.11/site-packages/numpy/ma/core.py                    |  8565 [32m++++++++++++++++++[m
+ .venv/lib/python3.11/site-packages/numpy/ma/core.pyi                   |   471 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/ma/extras.py                  |  2133 [32m+++++[m
+ .venv/lib/python3.11/site-packages/numpy/ma/extras.pyi                 |    85 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/ma/mrecords.py                |   783 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/ma/mrecords.pyi               |    90 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/ma/setup.py                   |    12 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/ma/tests/__init__.py          |     0
+ .../site-packages/numpy/ma/tests/__pycache__/__init__.cpython-311.pyc  |   Bin [31m0[m -> [32m204[m bytes
+ .../site-packages/numpy/ma/tests/__pycache__/test_core.cpython-311.pyc |   Bin [31m0[m -> [32m390563[m bytes
+ .../numpy/ma/tests/__pycache__/test_deprecations.cpython-311.pyc       |   Bin [31m0[m -> [32m5445[m bytes
+ .../numpy/ma/tests/__pycache__/test_extras.cpython-311.pyc             |   Bin [31m0[m -> [32m143863[m bytes
+ .../numpy/ma/tests/__pycache__/test_mrecords.cpython-311.pyc           |   Bin [31m0[m -> [32m33740[m bytes
+ .../numpy/ma/tests/__pycache__/test_old_ma.cpython-311.pyc             |   Bin [31m0[m -> [32m79339[m bytes
+ .../numpy/ma/tests/__pycache__/test_regression.cpython-311.pyc         |   Bin [31m0[m -> [32m8147[m bytes
+ .../numpy/ma/tests/__pycache__/test_subclassing.cpython-311.pyc        |   Bin [31m0[m -> [32m32254[m bytes
+ .venv/lib/python3.11/site-packages/numpy/ma/tests/test_core.py         |  5687 [32m++++++++++++[m
+ .venv/lib/python3.11/site-packages/numpy/ma/tests/test_deprecations.py |    84 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/ma/tests/test_extras.py       |  1870 [32m++++[m
+ .venv/lib/python3.11/site-packages/numpy/ma/tests/test_mrecords.py     |   493 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/ma/tests/test_old_ma.py       |   874 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/ma/tests/test_regression.py   |    97 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/ma/tests/test_subclassing.py  |   460 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/ma/testutils.py               |   288 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/ma/timer_comparison.py        |   443 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/matlib.py                     |   378 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/matrixlib/__init__.py         |    11 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/matrixlib/__init__.pyi        |    15 [32m+[m
+ .../site-packages/numpy/matrixlib/__pycache__/__init__.cpython-311.pyc |   Bin [31m0[m -> [32m533[m bytes
+ .../numpy/matrixlib/__pycache__/defmatrix.cpython-311.pyc              |   Bin [31m0[m -> [32m37631[m bytes
+ .../site-packages/numpy/matrixlib/__pycache__/setup.cpython-311.pyc    |   Bin [31m0[m -> [32m955[m bytes
+ .venv/lib/python3.11/site-packages/numpy/matrixlib/defmatrix.py        |  1114 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/matrixlib/defmatrix.pyi       |    16 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/matrixlib/setup.py            |    12 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/matrixlib/tests/__init__.py   |     0
+ .../numpy/matrixlib/tests/__pycache__/__init__.cpython-311.pyc         |   Bin [31m0[m -> [32m211[m bytes
+ .../numpy/matrixlib/tests/__pycache__/test_defmatrix.cpython-311.pyc   |   Bin [31m0[m -> [32m37715[m bytes
+ .../numpy/matrixlib/tests/__pycache__/test_interaction.cpython-311.pyc |   Bin [31m0[m -> [32m23407[m bytes
+ .../matrixlib/tests/__pycache__/test_masked_matrix.cpython-311.pyc     |   Bin [31m0[m -> [32m19845[m bytes
+ .../matrixlib/tests/__pycache__/test_matrix_linalg.cpython-311.pyc     |   Bin [31m0[m -> [32m5066[m bytes
+ .../numpy/matrixlib/tests/__pycache__/test_multiarray.cpython-311.pyc  |   Bin [31m0[m -> [32m1783[m bytes
+ .../numpy/matrixlib/tests/__pycache__/test_numeric.cpython-311.pyc     |   Bin [31m0[m -> [32m1616[m bytes
+ .../numpy/matrixlib/tests/__pycache__/test_regression.cpython-311.pyc  |   Bin [31m0[m -> [32m3140[m bytes
+ .../python3.11/site-packages/numpy/matrixlib/tests/test_defmatrix.py   |   453 [32m+[m
+ .../python3.11/site-packages/numpy/matrixlib/tests/test_interaction.py |   354 [32m+[m
+ .../site-packages/numpy/matrixlib/tests/test_masked_matrix.py          |   231 [32m+[m
+ .../site-packages/numpy/matrixlib/tests/test_matrix_linalg.py          |    93 [32m+[m
+ .../python3.11/site-packages/numpy/matrixlib/tests/test_multiarray.py  |    16 [32m+[m
+ .../lib/python3.11/site-packages/numpy/matrixlib/tests/test_numeric.py |    17 [32m+[m
+ .../python3.11/site-packages/numpy/matrixlib/tests/test_regression.py  |    31 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/polynomial/__init__.py        |   185 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/polynomial/__init__.pyi       |    22 [32m+[m
+ .../numpy/polynomial/__pycache__/__init__.cpython-311.pyc              |   Bin [31m0[m -> [32m7204[m bytes
+ .../numpy/polynomial/__pycache__/_polybase.cpython-311.pyc             |   Bin [31m0[m -> [32m50037[m bytes
+ .../numpy/polynomial/__pycache__/chebyshev.cpython-311.pyc             |   Bin [31m0[m -> [32m74604[m bytes
+ .../site-packages/numpy/polynomial/__pycache__/hermite.cpython-311.pyc |   Bin [31m0[m -> [32m62120[m bytes
+ .../numpy/polynomial/__pycache__/hermite_e.cpython-311.pyc             |   Bin [31m0[m -> [32m61884[m bytes
+ .../numpy/polynomial/__pycache__/laguerre.cpython-311.pyc              |   Bin [31m0[m -> [32m59825[m bytes
+ .../numpy/polynomial/__pycache__/legendre.cpython-311.pyc              |   Bin [31m0[m -> [32m60462[m bytes
+ .../numpy/polynomial/__pycache__/polynomial.cpython-311.pyc            |   Bin [31m0[m -> [32m56385[m bytes
+ .../numpy/polynomial/__pycache__/polyutils.cpython-311.pyc             |   Bin [31m0[m -> [32m32841[m bytes
+ .../site-packages/numpy/polynomial/__pycache__/setup.cpython-311.pyc   |   Bin [31m0[m -> [32m861[m bytes
+ .venv/lib/python3.11/site-packages/numpy/polynomial/_polybase.py       |  1206 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/polynomial/_polybase.pyi      |    71 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/polynomial/chebyshev.py       |  2082 [32m+++++[m
+ .venv/lib/python3.11/site-packages/numpy/polynomial/chebyshev.pyi      |    51 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/polynomial/hermite.py         |  1703 [32m++++[m
+ .venv/lib/python3.11/site-packages/numpy/polynomial/hermite.pyi        |    46 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/polynomial/hermite_e.py       |  1695 [32m++++[m
+ .venv/lib/python3.11/site-packages/numpy/polynomial/hermite_e.pyi      |    46 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/polynomial/laguerre.py        |  1651 [32m++++[m
+ .venv/lib/python3.11/site-packages/numpy/polynomial/laguerre.pyi       |    46 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/polynomial/legendre.py        |  1664 [32m++++[m
+ .venv/lib/python3.11/site-packages/numpy/polynomial/legendre.pyi       |    46 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/polynomial/polynomial.py      |  1542 [32m++++[m
+ .venv/lib/python3.11/site-packages/numpy/polynomial/polynomial.pyi     |    41 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/polynomial/polyutils.py       |   789 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/polynomial/polyutils.pyi      |    11 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/polynomial/setup.py           |    10 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/polynomial/tests/__init__.py  |     0
+ .../numpy/polynomial/tests/__pycache__/__init__.cpython-311.pyc        |   Bin [31m0[m -> [32m212[m bytes
+ .../numpy/polynomial/tests/__pycache__/test_chebyshev.cpython-311.pyc  |   Bin [31m0[m -> [32m43159[m bytes
+ .../numpy/polynomial/tests/__pycache__/test_classes.cpython-311.pyc    |   Bin [31m0[m -> [32m38887[m bytes
+ .../numpy/polynomial/tests/__pycache__/test_hermite.cpython-311.pyc    |   Bin [31m0[m -> [32m38475[m bytes
+ .../numpy/polynomial/tests/__pycache__/test_hermite_e.cpython-311.pyc  |   Bin [31m0[m -> [32m38643[m bytes
+ .../numpy/polynomial/tests/__pycache__/test_laguerre.cpython-311.pyc   |   Bin [31m0[m -> [32m37097[m bytes
+ .../numpy/polynomial/tests/__pycache__/test_legendre.cpython-311.pyc   |   Bin [31m0[m -> [32m39587[m bytes
+ .../numpy/polynomial/tests/__pycache__/test_polynomial.cpython-311.pyc |   Bin [31m0[m -> [32m41569[m bytes
+ .../numpy/polynomial/tests/__pycache__/test_polyutils.cpython-311.pyc  |   Bin [31m0[m -> [32m7008[m bytes
+ .../numpy/polynomial/tests/__pycache__/test_printing.cpython-311.pyc   |   Bin [31m0[m -> [32m34625[m bytes
+ .../numpy/polynomial/tests/__pycache__/test_symbol.cpython-311.pyc     |   Bin [31m0[m -> [32m13652[m bytes
+ .../python3.11/site-packages/numpy/polynomial/tests/test_chebyshev.py  |   619 [32m++[m
+ .../python3.11/site-packages/numpy/polynomial/tests/test_classes.py    |   600 [32m++[m
+ .../python3.11/site-packages/numpy/polynomial/tests/test_hermite.py    |   555 [32m++[m
+ .../python3.11/site-packages/numpy/polynomial/tests/test_hermite_e.py  |   556 [32m++[m
+ .../python3.11/site-packages/numpy/polynomial/tests/test_laguerre.py   |   537 [32m++[m
+ .../python3.11/site-packages/numpy/polynomial/tests/test_legendre.py   |   568 [32m++[m
+ .../python3.11/site-packages/numpy/polynomial/tests/test_polynomial.py |   611 [32m++[m
+ .../python3.11/site-packages/numpy/polynomial/tests/test_polyutils.py  |   121 [32m+[m
+ .../python3.11/site-packages/numpy/polynomial/tests/test_printing.py   |   530 [32m++[m
+ .../lib/python3.11/site-packages/numpy/polynomial/tests/test_symbol.py |   216 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/py.typed                      |     0
+ .venv/lib/python3.11/site-packages/numpy/random/LICENSE.md             |    71 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/random/__init__.pxd           |    14 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/random/__init__.py            |   215 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/random/__init__.pyi           |    72 [32m+[m
+ .../site-packages/numpy/random/__pycache__/__init__.cpython-311.pyc    |   Bin [31m0[m -> [32m7773[m bytes
+ .../site-packages/numpy/random/__pycache__/_pickle.cpython-311.pyc     |   Bin [31m0[m -> [32m2739[m bytes
+ .../numpy/random/_bounded_integers.cpython-311-x86_64-linux-gnu.so     |   Bin [31m0[m -> [32m379288[m bytes
+ .venv/lib/python3.11/site-packages/numpy/random/_bounded_integers.pxd  |    29 [32m+[m
+ .../site-packages/numpy/random/_common.cpython-311-x86_64-linux-gnu.so |   Bin [31m0[m -> [32m272272[m bytes
+ .venv/lib/python3.11/site-packages/numpy/random/_common.pxd            |   106 [32m+[m
+ .../numpy/random/_examples/cffi/__pycache__/extending.cpython-311.pyc  |   Bin [31m0[m -> [32m1731[m bytes
+ .../numpy/random/_examples/cffi/__pycache__/parse.cpython-311.pyc      |   Bin [31m0[m -> [32m2767[m bytes
+ .../python3.11/site-packages/numpy/random/_examples/cffi/extending.py  |    40 [32m+[m
+ .../lib/python3.11/site-packages/numpy/random/_examples/cffi/parse.py  |    54 [32m+[m
+ .../site-packages/numpy/random/_examples/cython/extending.pyx          |    78 [32m+[m
+ .../numpy/random/_examples/cython/extending_distributions.pyx          |   117 [32m+[m
+ .../python3.11/site-packages/numpy/random/_examples/cython/meson.build |    45 [32m+[m
+ .../numpy/random/_examples/numba/__pycache__/extending.cpython-311.pyc |   Bin [31m0[m -> [32m4118[m bytes
+ .../numba/__pycache__/extending_distributions.cpython-311.pyc          |   Bin [31m0[m -> [32m2931[m bytes
+ .../python3.11/site-packages/numpy/random/_examples/numba/extending.py |    84 [32m+[m
+ .../numpy/random/_examples/numba/extending_distributions.py            |    67 [32m+[m
+ .../numpy/random/_generator.cpython-311-x86_64-linux-gnu.so            |   Bin [31m0[m -> [32m980520[m bytes
+ .venv/lib/python3.11/site-packages/numpy/random/_generator.pyi         |   681 [32m++[m
+ .../numpy/random/_mt19937.cpython-311-x86_64-linux-gnu.so              |   Bin [31m0[m -> [32m120312[m bytes
+ .venv/lib/python3.11/site-packages/numpy/random/_mt19937.pyi           |    22 [32m+[m
+ .../site-packages/numpy/random/_pcg64.cpython-311-x86_64-linux-gnu.so  |   Bin [31m0[m -> [32m126448[m bytes
+ .venv/lib/python3.11/site-packages/numpy/random/_pcg64.pyi             |    42 [32m+[m
+ .../site-packages/numpy/random/_philox.cpython-311-x86_64-linux-gnu.so |   Bin [31m0[m -> [32m107480[m bytes
+ .venv/lib/python3.11/site-packages/numpy/random/_philox.pyi            |    36 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/random/_pickle.py             |    80 [32m+[m
+ .../site-packages/numpy/random/_sfc64.cpython-311-x86_64-linux-gnu.so  |   Bin [31m0[m -> [32m76760[m bytes
+ .venv/lib/python3.11/site-packages/numpy/random/_sfc64.pyi             |    28 [32m+[m
+ .../numpy/random/bit_generator.cpython-311-x86_64-linux-gnu.so         |   Bin [31m0[m -> [32m242584[m bytes
+ .venv/lib/python3.11/site-packages/numpy/random/bit_generator.pxd      |    35 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/random/bit_generator.pyi      |   112 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/random/c_distributions.pxd    |   120 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/random/lib/libnpyrandom.a     |   Bin [31m0[m -> [32m71926[m bytes
+ .../site-packages/numpy/random/mtrand.cpython-311-x86_64-linux-gnu.so  |   Bin [31m0[m -> [32m783904[m bytes
+ .venv/lib/python3.11/site-packages/numpy/random/mtrand.pyi             |   571 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/random/tests/__init__.py      |     0
+ .../numpy/random/tests/__pycache__/__init__.cpython-311.pyc            |   Bin [31m0[m -> [32m208[m bytes
+ .../numpy/random/tests/__pycache__/test_direct.cpython-311.pyc         |   Bin [31m0[m -> [32m36325[m bytes
+ .../numpy/random/tests/__pycache__/test_extending.cpython-311.pyc      |   Bin [31m0[m -> [32m6046[m bytes
+ .../random/tests/__pycache__/test_generator_mt19937.cpython-311.pyc    |   Bin [31m0[m -> [32m196237[m bytes
+ .../__pycache__/test_generator_mt19937_regressions.cpython-311.pyc     |   Bin [31m0[m -> [32m13206[m bytes
+ .../numpy/random/tests/__pycache__/test_random.cpython-311.pyc         |   Bin [31m0[m -> [32m122970[m bytes
+ .../numpy/random/tests/__pycache__/test_randomstate.cpython-311.pyc    |   Bin [31m0[m -> [32m143795[m bytes
+ .../tests/__pycache__/test_randomstate_regression.cpython-311.pyc      |   Bin [31m0[m -> [32m16349[m bytes
+ .../numpy/random/tests/__pycache__/test_regression.cpython-311.pyc     |   Bin [31m0[m -> [32m11743[m bytes
+ .../numpy/random/tests/__pycache__/test_seed_sequence.cpython-311.pyc  |   Bin [31m0[m -> [32m3898[m bytes
+ .../numpy/random/tests/__pycache__/test_smoke.cpython-311.pyc          |   Bin [31m0[m -> [32m61355[m bytes
+ .venv/lib/python3.11/site-packages/numpy/random/tests/data/__init__.py |     0
+ .../numpy/random/tests/data/__pycache__/__init__.cpython-311.pyc       |   Bin [31m0[m -> [32m213[m bytes
+ .../site-packages/numpy/random/tests/data/mt19937-testset-1.csv        |  1001 [32m+++[m
+ .../site-packages/numpy/random/tests/data/mt19937-testset-2.csv        |  1001 [32m+++[m
+ .../site-packages/numpy/random/tests/data/pcg64-testset-1.csv          |  1001 [32m+++[m
+ .../site-packages/numpy/random/tests/data/pcg64-testset-2.csv          |  1001 [32m+++[m
+ .../site-packages/numpy/random/tests/data/pcg64dxsm-testset-1.csv      |  1001 [32m+++[m
+ .../site-packages/numpy/random/tests/data/pcg64dxsm-testset-2.csv      |  1001 [32m+++[m
+ .../site-packages/numpy/random/tests/data/philox-testset-1.csv         |  1001 [32m+++[m
+ .../site-packages/numpy/random/tests/data/philox-testset-2.csv         |  1001 [32m+++[m
+ .../site-packages/numpy/random/tests/data/sfc64-testset-1.csv          |  1001 [32m+++[m
+ .../site-packages/numpy/random/tests/data/sfc64-testset-2.csv          |  1001 [32m+++[m
+ .venv/lib/python3.11/site-packages/numpy/random/tests/test_direct.py   |   518 [32m++[m
+ .../lib/python3.11/site-packages/numpy/random/tests/test_extending.py  |   118 [32m+[m
+ .../site-packages/numpy/random/tests/test_generator_mt19937.py         |  2746 [32m++++++[m
+ .../numpy/random/tests/test_generator_mt19937_regressions.py           |   165 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/random/tests/test_random.py   |  1750 [32m++++[m
+ .../python3.11/site-packages/numpy/random/tests/test_randomstate.py    |  2121 [32m+++++[m
+ .../site-packages/numpy/random/tests/test_randomstate_regression.py    |   216 [32m+[m
+ .../lib/python3.11/site-packages/numpy/random/tests/test_regression.py |   149 [32m+[m
+ .../python3.11/site-packages/numpy/random/tests/test_seed_sequence.py  |    80 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/random/tests/test_smoke.py    |   818 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/testing/__init__.py           |    22 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/testing/__init__.pyi          |    50 [32m+[m
+ .../site-packages/numpy/testing/__pycache__/__init__.cpython-311.pyc   |   Bin [31m0[m -> [32m999[m bytes
+ .../site-packages/numpy/testing/__pycache__/overrides.cpython-311.pyc  |   Bin [31m0[m -> [32m3042[m bytes
+ .../numpy/testing/__pycache__/print_coercion_tables.cpython-311.pyc    |   Bin [31m0[m -> [32m9403[m bytes
+ .../site-packages/numpy/testing/__pycache__/setup.cpython-311.pyc      |   Bin [31m0[m -> [32m1209[m bytes
+ .venv/lib/python3.11/site-packages/numpy/testing/_private/__init__.py  |     0
+ .../numpy/testing/_private/__pycache__/__init__.cpython-311.pyc        |   Bin [31m0[m -> [32m212[m bytes
+ .../numpy/testing/_private/__pycache__/extbuild.cpython-311.pyc        |   Bin [31m0[m -> [32m10867[m bytes
+ .../numpy/testing/_private/__pycache__/utils.cpython-311.pyc           |   Bin [31m0[m -> [32m105524[m bytes
+ .venv/lib/python3.11/site-packages/numpy/testing/_private/extbuild.py  |   248 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/testing/_private/utils.py     |  2509 [32m++++++[m
+ .venv/lib/python3.11/site-packages/numpy/testing/_private/utils.pyi    |   402 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/testing/overrides.py          |    83 [32m+[m
+ .../python3.11/site-packages/numpy/testing/print_coercion_tables.py    |   200 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/testing/setup.py              |    21 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/testing/tests/__init__.py     |     0
+ .../numpy/testing/tests/__pycache__/__init__.cpython-311.pyc           |   Bin [31m0[m -> [32m209[m bytes
+ .../numpy/testing/tests/__pycache__/test_utils.cpython-311.pyc         |   Bin [31m0[m -> [32m118373[m bytes
+ .venv/lib/python3.11/site-packages/numpy/testing/tests/test_utils.py   |  1626 [32m++++[m
+ .venv/lib/python3.11/site-packages/numpy/tests/__init__.py             |     0
+ .../site-packages/numpy/tests/__pycache__/__init__.cpython-311.pyc     |   Bin [31m0[m -> [32m201[m bytes
+ .../site-packages/numpy/tests/__pycache__/test__all__.cpython-311.pyc  |   Bin [31m0[m -> [32m891[m bytes
+ .../numpy/tests/__pycache__/test_ctypeslib.cpython-311.pyc             |   Bin [31m0[m -> [32m24372[m bytes
+ .../numpy/tests/__pycache__/test_lazyloading.cpython-311.pyc           |   Bin [31m0[m -> [32m1931[m bytes
+ .../site-packages/numpy/tests/__pycache__/test_matlib.cpython-311.pyc  |   Bin [31m0[m -> [32m4531[m bytes
+ .../numpy/tests/__pycache__/test_numpy_config.cpython-311.pyc          |   Bin [31m0[m -> [32m3342[m bytes
+ .../numpy/tests/__pycache__/test_numpy_version.cpython-311.pyc         |   Bin [31m0[m -> [32m2127[m bytes
+ .../numpy/tests/__pycache__/test_public_api.cpython-311.pyc            |   Bin [31m0[m -> [32m19485[m bytes
+ .../numpy/tests/__pycache__/test_reloading.cpython-311.pyc             |   Bin [31m0[m -> [32m3893[m bytes
+ .../site-packages/numpy/tests/__pycache__/test_scripts.cpython-311.pyc |   Bin [31m0[m -> [32m3079[m bytes
+ .../numpy/tests/__pycache__/test_warnings.cpython-311.pyc              |   Bin [31m0[m -> [32m4830[m bytes
+ .venv/lib/python3.11/site-packages/numpy/tests/test__all__.py          |     9 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/tests/test_ctypeslib.py       |   370 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/tests/test_lazyloading.py     |    38 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/tests/test_matlib.py          |    58 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/tests/test_numpy_config.py    |    44 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/tests/test_numpy_version.py   |    41 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/tests/test_public_api.py      |   551 [32m++[m
+ .venv/lib/python3.11/site-packages/numpy/tests/test_reloading.py       |    72 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/tests/test_scripts.py         |    47 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/tests/test_warnings.py        |    74 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/typing/__init__.py            |   175 [32m+[m
+ .../site-packages/numpy/typing/__pycache__/__init__.cpython-311.pyc    |   Bin [31m0[m -> [32m5432[m bytes
+ .../site-packages/numpy/typing/__pycache__/mypy_plugin.cpython-311.pyc |   Bin [31m0[m -> [32m8726[m bytes
+ .../site-packages/numpy/typing/__pycache__/setup.cpython-311.pyc       |   Bin [31m0[m -> [32m856[m bytes
+ .venv/lib/python3.11/site-packages/numpy/typing/mypy_plugin.py         |   196 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/typing/setup.py               |    11 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/typing/tests/__init__.py      |     0
+ .../numpy/typing/tests/__pycache__/__init__.cpython-311.pyc            |   Bin [31m0[m -> [32m208[m bytes
+ .../numpy/typing/tests/__pycache__/test_isfile.cpython-311.pyc         |   Bin [31m0[m -> [32m1683[m bytes
+ .../numpy/typing/tests/__pycache__/test_runtime.cpython-311.pyc        |   Bin [31m0[m -> [32m6364[m bytes
+ .../numpy/typing/tests/__pycache__/test_typing.cpython-311.pyc         |   Bin [31m0[m -> [32m13842[m bytes
+ .../site-packages/numpy/typing/tests/data/fail/arithmetic.pyi          |   121 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/array_constructors.pyi  |    33 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/array_like.pyi          |    16 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/array_pad.pyi           |     6 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/arrayprint.pyi          |    14 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/arrayterator.pyi        |    14 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/bitwise_ops.pyi         |    20 [32m+[m
+ .../lib/python3.11/site-packages/numpy/typing/tests/data/fail/char.pyi |    66 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/chararray.pyi           |    62 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/comparisons.pyi         |    27 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/constants.pyi           |     7 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/datasource.pyi          |    15 [32m+[m
+ .../python3.11/site-packages/numpy/typing/tests/data/fail/dtype.pyi    |    20 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/einsumfunc.pyi          |    12 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/false_positives.pyi     |    11 [32m+[m
+ .../python3.11/site-packages/numpy/typing/tests/data/fail/flatiter.pyi |    25 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/fromnumeric.pyi         |   161 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/histograms.pyi          |    12 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/index_tricks.pyi        |    14 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/lib_function_base.pyi   |    53 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/lib_polynomial.pyi      |    29 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/lib_utils.pyi           |    13 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/lib_version.pyi         |     6 [32m+[m
+ .../python3.11/site-packages/numpy/typing/tests/data/fail/linalg.pyi   |    48 [32m+[m
+ .../python3.11/site-packages/numpy/typing/tests/data/fail/memmap.pyi   |     5 [32m+[m
+ .../python3.11/site-packages/numpy/typing/tests/data/fail/modules.pyi  |    18 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/multiarray.pyi          |    55 [32m+[m
+ .../python3.11/site-packages/numpy/typing/tests/data/fail/ndarray.pyi  |    11 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/ndarray_misc.pyi        |    43 [32m+[m
+ .../python3.11/site-packages/numpy/typing/tests/data/fail/nditer.pyi   |     8 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/nested_sequence.pyi     |    17 [32m+[m
+ .../python3.11/site-packages/numpy/typing/tests/data/fail/npyio.pyi    |    27 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/numerictypes.pyi        |    11 [32m+[m
+ .../python3.11/site-packages/numpy/typing/tests/data/fail/random.pyi   |    61 [32m+[m
+ .../lib/python3.11/site-packages/numpy/typing/tests/data/fail/rec.pyi  |    17 [32m+[m
+ .../python3.11/site-packages/numpy/typing/tests/data/fail/scalars.pyi  |    92 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/shape_base.pyi          |     8 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/stride_tricks.pyi       |     9 [32m+[m
+ .../python3.11/site-packages/numpy/typing/tests/data/fail/testing.pyi  |    28 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/twodim_base.pyi         |    37 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/type_check.pyi          |    13 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/ufunc_config.pyi        |    21 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/ufunclike.pyi           |    21 [32m+[m
+ .../python3.11/site-packages/numpy/typing/tests/data/fail/ufuncs.pyi   |    41 [32m+[m
+ .../site-packages/numpy/typing/tests/data/fail/warnings_and_errors.pyi |     5 [32m+[m
+ .../site-packages/numpy/typing/tests/data/misc/extended_precision.pyi  |    25 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/typing/tests/data/mypy.ini    |     5 [32m+[m
+ .../typing/tests/data/pass/__pycache__/arithmetic.cpython-311.pyc      |   Bin [31m0[m -> [32m13313[m bytes
+ .../tests/data/pass/__pycache__/array_constructors.cpython-311.pyc     |   Bin [31m0[m -> [32m7171[m bytes
+ .../typing/tests/data/pass/__pycache__/array_like.cpython-311.pyc      |   Bin [31m0[m -> [32m2642[m bytes
+ .../typing/tests/data/pass/__pycache__/arrayprint.cpython-311.pyc      |   Bin [31m0[m -> [32m1547[m bytes
+ .../typing/tests/data/pass/__pycache__/arrayterator.cpython-311.pyc    |   Bin [31m0[m -> [32m1087[m bytes
+ .../typing/tests/data/pass/__pycache__/bitwise_ops.cpython-311.pyc     |   Bin [31m0[m -> [32m2621[m bytes
+ .../typing/tests/data/pass/__pycache__/comparisons.cpython-311.pyc     |   Bin [31m0[m -> [32m7177[m bytes
+ .../numpy/typing/tests/data/pass/__pycache__/dtype.cpython-311.pyc     |   Bin [31m0[m -> [32m2338[m bytes
+ .../typing/tests/data/pass/__pycache__/einsumfunc.cpython-311.pyc      |   Bin [31m0[m -> [32m2349[m bytes
+ .../numpy/typing/tests/data/pass/__pycache__/flatiter.cpython-311.pyc  |   Bin [31m0[m -> [32m888[m bytes
+ .../typing/tests/data/pass/__pycache__/fromnumeric.cpython-311.pyc     |   Bin [31m0[m -> [32m12214[m bytes
+ .../typing/tests/data/pass/__pycache__/index_tricks.cpython-311.pyc    |   Bin [31m0[m -> [32m3628[m bytes
+ .../numpy/typing/tests/data/pass/__pycache__/lib_utils.cpython-311.pyc |   Bin [31m0[m -> [32m1311[m bytes
+ .../typing/tests/data/pass/__pycache__/lib_version.cpython-311.pyc     |   Bin [31m0[m -> [32m682[m bytes
+ .../numpy/typing/tests/data/pass/__pycache__/literal.cpython-311.pyc   |   Bin [31m0[m -> [32m2681[m bytes
+ .../numpy/typing/tests/data/pass/__pycache__/mod.cpython-311.pyc       |   Bin [31m0[m -> [32m4254[m bytes
+ .../numpy/typing/tests/data/pass/__pycache__/modules.cpython-311.pyc   |   Bin [31m0[m -> [32m1524[m bytes
+ .../typing/tests/data/pass/__pycache__/multiarray.cpython-311.pyc      |   Bin [31m0[m -> [32m3377[m bytes
+ .../tests/data/pass/__pycache__/ndarray_conversion.cpython-311.pyc     |   Bin [31m0[m -> [32m4224[m bytes
+ .../typing/tests/data/pass/__pycache__/ndarray_misc.cpython-311.pyc    |   Bin [31m0[m -> [32m9852[m bytes
+ .../data/pass/__pycache__/ndarray_shape_manipulation.cpython-311.pyc   |   Bin [31m0[m -> [32m2045[m bytes
+ .../numpy/typing/tests/data/pass/__pycache__/numeric.cpython-311.pyc   |   Bin [31m0[m -> [32m4583[m bytes
+ .../typing/tests/data/pass/__pycache__/numerictypes.cpython-311.pyc    |   Bin [31m0[m -> [32m2091[m bytes
+ .../numpy/typing/tests/data/pass/__pycache__/random.cpython-311.pyc    |   Bin [31m0[m -> [32m101719[m bytes
+ .../numpy/typing/tests/data/pass/__pycache__/scalars.cpython-311.pyc   |   Bin [31m0[m -> [32m12328[m bytes
+ .../numpy/typing/tests/data/pass/__pycache__/simple.cpython-311.pyc    |   Bin [31m0[m -> [32m4965[m bytes
+ .../typing/tests/data/pass/__pycache__/simple_py3.cpython-311.pyc      |   Bin [31m0[m -> [32m342[m bytes
+ .../typing/tests/data/pass/__pycache__/ufunc_config.cpython-311.pyc    |   Bin [31m0[m -> [32m4073[m bytes
+ .../numpy/typing/tests/data/pass/__pycache__/ufunclike.cpython-311.pyc |   Bin [31m0[m -> [32m2814[m bytes
+ .../numpy/typing/tests/data/pass/__pycache__/ufuncs.cpython-311.pyc    |   Bin [31m0[m -> [32m1211[m bytes
+ .../tests/data/pass/__pycache__/warnings_and_errors.cpython-311.pyc    |   Bin [31m0[m -> [32m554[m bytes
+ .../site-packages/numpy/typing/tests/data/pass/arithmetic.py           |   594 [32m++[m
+ .../site-packages/numpy/typing/tests/data/pass/array_constructors.py   |   137 [32m+[m
+ .../site-packages/numpy/typing/tests/data/pass/array_like.py           |    41 [32m+[m
+ .../site-packages/numpy/typing/tests/data/pass/arrayprint.py           |    37 [32m+[m
+ .../site-packages/numpy/typing/tests/data/pass/arrayterator.py         |    27 [32m+[m
+ .../site-packages/numpy/typing/tests/data/pass/bitwise_ops.py          |   131 [32m+[m
+ .../site-packages/numpy/typing/tests/data/pass/comparisons.py          |   301 [32m+[m
+ .../lib/python3.11/site-packages/numpy/typing/tests/data/pass/dtype.py |    57 [32m+[m
+ .../site-packages/numpy/typing/tests/data/pass/einsumfunc.py           |    36 [32m+[m
+ .../python3.11/site-packages/numpy/typing/tests/data/pass/flatiter.py  |    16 [32m+[m
+ .../site-packages/numpy/typing/tests/data/pass/fromnumeric.py          |   260 [32m+[m
+ .../site-packages/numpy/typing/tests/data/pass/index_tricks.py         |    64 [32m+[m
+ .../python3.11/site-packages/numpy/typing/tests/data/pass/lib_utils.py |    28 [32m+[m
+ .../site-packages/numpy/typing/tests/data/pass/lib_version.py          |    18 [32m+[m
+ .../python3.11/site-packages/numpy/typing/tests/data/pass/literal.py   |    47 [32m+[m
+ .venv/lib/python3.11/site-packages/numpy/typing/tests/data/pass/mod.py |   149 [32m+[m
+ .../python3.11/site-packages/numpy/typing/tests/data/pass/modules.py   |    42 [32m+[m
+ .../site-packages/numpy/typing/tests/data/pass/multiarray.py           |    76 [32m+[m
+ .../site-packages/numpy/typing/tests/data/pass/ndarray_conversion.py   |    94 [32m+[m
+ .../site-packages/numpy/typing/tests/data/pass/ndarray_misc.py         |   185 [32m+[m
+ .../numpy/typing/tests/data/pass/ndarray_shape_manipulation.py         |    47 [32m+[m
+ .../python3.11/site-packages/numpy/typing/tests/data/pass/numeric.py   |    90 [32m+[m
+ .../site-packages/numpy/typing/tests/data/pass/numerictypes.py         |    42 [32m+[m
+ .../python3.11/site-packages/numpy/typing/tests/data/pass/random.py    |  1499 [32m++++[m
+ .../python3.11/site-packages/numpy/typing/tests/data/pass/scalars.py   |   248 [32m+[m
+ .../python3.11/site-packages/numpy/typing/tests/data/pass/simple.py    |   165 [32m+[m
+ .../site-packages/numpy/typing/tests/data/pass/simple_py3.py           |     6 [32m+[m
+ .../site-packages/numpy/typing/tests/data/pass/ufunc_config.py         |    64 [32m+[m
+ .../python3.11/site-packages/numpy/typing/tests/data/pass/ufunclike.py |    46 [32m+[m
+ .../python3.11/site-packages/numpy/typing/tests/data/pass/ufuncs.py    |    17 [32m+[m
+ .../site-packages/numpy/typing/tests/data/pass/warnings_and_errors.py  |     6 [32m+[m
+ .../site-packages/numpy/typing/tests/data/reveal/arithmetic.pyi        |   516 [32m++[m
+ .../numpy/typing/tests/data/reveal/array_constructors.pyi              |   221 [32m+[m
+ .../site-packages/numpy/typing/tests/data/reveal/arraypad.pyi          |    28 [32m+[m
+ .../site-packages/numpy/typing/tests/data/reveal/arrayprint.pyi        |    30 [32m+[m
+ .../site-packages/numpy/typing/tests/data/reveal/arr
