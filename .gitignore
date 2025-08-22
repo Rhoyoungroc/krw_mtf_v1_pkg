@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+
+# Outputs
+out/*.csv
+!out/mtf15_candidate_artifacts.zip
+
+# venv
+.venv/
