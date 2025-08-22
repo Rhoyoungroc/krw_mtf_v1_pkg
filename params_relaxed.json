@@ -1,0 +1,7 @@
+{
+  "adx_min": 16,
+  "atr_k": 1.2,
+  "rsi_under": 32,
+  "min_atr_pct": 0.008,
+  "max_atr_pct": 0.14
+}

@@ -1,0 +1,12 @@
+{
+  "adx_min": 20,
+  "atr_k": 1.8,
+  "rsi_under": 32,
+  "don_len": 18,
+  "ema_fast": 18,
+  "min_atr_pct": 0.002,
+  "max_atr_pct": 0.20,
+  "risk_per_trade": 0.0025,
+  "cooldown_bars": 6,
+  "max_concurrent": 3
+}

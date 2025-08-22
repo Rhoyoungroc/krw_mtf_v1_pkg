@@ -1,0 +1,9 @@
+{
+  "adx_min": 14,
+  "atr_k": 1.2,
+  "rsi_under": 32,
+  "min_atr_pct": 0.002,
+  "max_atr_pct": 0.25,
+  "don_len": 14,
+  "ema_fast": 14
+}
